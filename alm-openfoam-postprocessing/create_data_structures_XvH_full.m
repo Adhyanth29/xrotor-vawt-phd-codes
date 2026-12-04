@@ -1,6 +1,6 @@
 % create_data_structures_XvH_full.m
-% Main data-preparation script of the Phys. Fluids 2024 paper (Giri Ajay & Simao Ferreira, 'Characterising the
-% wake and wake recovery of an H- and an X-shaped VAWT with fixed pitch offsets using actuator line methods',
+% Main data-preparation script of the Phys. Fluids 2024 paper (Giri Ajay & Simao Ferreira, 'A numerical
+% investigation of wake recovery for an H- and X-shaped vertical-axis wind turbine with wake control strategies',
 % Phys. Fluids 36, 127161, doi:10.1063/5.0244810). Reads the time-averaged ALM wake planes of the full-scale
 % X-Rotor (D = 150 m) and the equivalent H-Rotor (D = 122.55 m, same A = 12 870 m^2, AR = 0.857, lambda = 4, C_T)
 % for beta = -10, 0, +10 deg, interpolates them on regular grids and saves struct arrays for

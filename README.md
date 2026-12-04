@@ -33,8 +33,8 @@ Not every script belongs to a publication. File headers say either which paper a
 * A. Giri Ajay, L. Morgan, Y. Wu, D. Bretos, A. Cascales, O. Pires, C. Ferreira, "Aerodynamic model comparison for
   an X-shaped vertical-axis wind turbine", *Wind Energ. Sci.* 9, 453–470 (2024),
   [doi:10.5194/wes-9-453-2024](https://doi.org/10.5194/wes-9-453-2024).
-* A. Giri Ajay, C. Simão Ferreira, "Characterising the wake and wake recovery of an H- and an X-shaped vertical-axis
-  wind turbine with fixed pitch offsets using actuator line methods", *Phys. Fluids* 36, 127161 (2024),
+* A. Giri Ajay, C. Simão Ferreira, "A numerical investigation of wake recovery for an H- and X-shaped vertical-axis
+  wind turbine with wake control strategies", *Phys. Fluids* 36, 127161 (2024),
   [doi:10.1063/5.0244810](https://doi.org/10.1063/5.0244810).
 * A. Giri Ajay, D. Bensason, D. De Tavernier, "Validation of the near wake of a scaled X-Rotor vertical-axis wind
   turbine predicted by a free-wake vortex model", *Wind Energ. Sci.* 10, 1829–1847 (2025),
@@ -42,7 +42,8 @@ Not every script belongs to a publication. File headers say either which paper a
 * A. Giri Ajay, D. De Tavernier, "Enhancing wake recovery in vertical-axis wind farms through blade pitching",
   *J. Renewable Sustainable Energy* 18, 033302 (2026), [doi:10.1063/5.0315056](https://doi.org/10.1063/5.0315056).
 * A. Giri Ajay, C. Simão Ferreira, "Numerical study on wake recovery of vertical-axis wind turbines through fixed
-  blade pitch offsets: H vs X rotors", TORQUE 2024 (J. Phys.: Conf. Ser.).
+  blade pitch offsets: H vs X rotors", *J. Phys.: Conf. Ser.* 2767, 072010 (2024), TORQUE 2024,
+  [doi:10.1088/1742-6596/2767/7/072010](https://doi.org/10.1088/1742-6596/2767/7/072010).
 * A. Giri Ajay, PhD thesis, Delft University of Technology (2026).
 
 Related: the modified turbinesFoam library with coned-blade support,
@@ -80,4 +81,8 @@ repository (see [CITATION.cff](CITATION.cff)). Third-party material is listed in
 
 ## Contact
 
-Adhyanth Giri Ajay — GitHub [@Adhyanth29](https://github.com/Adhyanth29)
+Adhyanth Giri Ajay — ORCID [0000-0002-3339-6596](https://orcid.org/0000-0002-3339-6596),
+GitHub [@Adhyanth29](https://github.com/Adhyanth29).
+
+Questions about the code or problems running it: please open a
+[GitHub Issue](https://github.com/Adhyanth29/xrotor-vawt-phd-codes/issues).

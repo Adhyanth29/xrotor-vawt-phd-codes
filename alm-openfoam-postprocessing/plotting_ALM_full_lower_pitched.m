@@ -5,8 +5,8 @@
 % the upper blades (equal fixed pitch offsets beta = -10, 0, +10 deg for all blades), so that both rotors
 % can be compared fairly. Despite the first comment line ('lower blade pitched by +10'), all three
 % pitch offsets are processed.
-% Publication: A. Giri Ajay & C. Simao Ferreira, 'Characterising the wake and wake recovery of an H- and an
-% X-shaped vertical-axis wind turbine with fixed pitch offsets using actuator line methods', Phys. Fluids 36,
+% Publication: A. Giri Ajay & C. Simao Ferreira, 'A numerical investigation of wake recovery for an H- and
+% X-shaped vertical-axis wind turbine with wake control strategies', Phys. Fluids 36,
 % 127161 (2024), doi:10.1063/5.0244810. Evidence: figures are written to
 % 'Publications/Journals/Wake recovery of X-Rotor with lower blade pitch/figures/' (that folder holds the
 % published PDF of this paper), the X-Rotor cases are XRotor_new_P<b>_lowerP<b>_epsilon2_turb_refined_corrected

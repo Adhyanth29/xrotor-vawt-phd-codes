@@ -2,7 +2,7 @@
 % comparison with fixed blade pitch offsets beta = -10/0/+10 deg. In the data set loaded here (Phys. Fluids 2024) the
 % X-Rotor upper AND lower blades are pitched (folders P<b>_lowerP<b>); TORQUE 2024 pitched the upper blades only.
 % Related to: A. Giri Ajay & C. Simao Ferreira, Phys. Fluids 36, 127161 (2024) and the earlier TORQUE 2024 paper
-% 'Numerical quantification of wake recovery of vertical axis wind turbines: H vs X type' (J. Phys. Conf. Ser.).
+% 'Numerical study on wake recovery of vertical-axis wind turbines through fixed blade pitch offsets: H vs X rotors' (J. Phys. Conf. Ser. 2767, 072010).
 % Evidence for the mapping: commented-out exports to figures_torque_2024/ (Available_Power, vel_vort_contour_pitch_*),
 % case parameters of both papers' Table 1/I, and figure content agreeing with the captions. The active exports go to
 % a generic folder figures_paper/, which does not name the paper; blocks without an export are exploratory.

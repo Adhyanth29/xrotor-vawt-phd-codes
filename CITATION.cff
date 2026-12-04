@@ -5,6 +5,7 @@ authors:
   - family-names: "Giri Ajay"
     given-names: "Adhyanth"
     affiliation: "Delft University of Technology"
+    orcid: "https://orcid.org/0000-0002-3339-6596"
 license: MIT
 repository-code: "https://github.com/Adhyanth29/xrotor-vawt-phd-codes"
 date-released: 2026-12-04
