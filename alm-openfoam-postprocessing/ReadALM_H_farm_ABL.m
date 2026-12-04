@@ -16,7 +16,7 @@
 %   mean/variance)
 %   X, Y, Z        : point coordinates [m]
 % Called by create_data_structures_ALM_wind_farm_H_rotor_ABL.m (cross planes xD_0..20, lateral planes yD_+/-0.5, vertical planes; timestep_mask = 7).
-% Columns 19-27 are not read; they are presumably force.turbine1..3 (to be confirmed from the CSV header).
+% Columns 19-27 are not read (correct as read, author-confirmed); they presumably hold force.turbine1..3.
 %% Post processing code for ALM + OpenFOAM --- H_farm
 % Function to Read the csv files for H-type
 function [U, V, W, UMean, VMean, WMean, UPrime2MeanXX, UPrime2MeanYY, UPrime2MeanZZ, ...
@@ -56,14 +56,14 @@ WRaw = DataFloat(:,8);
 UMeanRaw = DataFloat(:,9);  % columns 9-11: OpenFOAM fieldAverage running mean UMean [m/s]
 VMeanRaw = DataFloat(:,10);
 WMeanRaw = DataFloat(:,11);
-UPrime2MeanXX = DataFloat(:,12);  % columns 12-17: UPrime2Mean <u_i'u_j'> [m^2/s^2] in the VTK/ParaView symmetric-tensor order XX, YY, ZZ, XY, YZ, XZ assumed by the variable names (OpenFOAM's own storage order is XX, XY, XZ, YY, YZ, ZZ; check the CSV header)
+UPrime2MeanXX = DataFloat(:,12);  % columns 12-17: UPrime2Mean <u_i'u_j'> [m^2/s^2] in the VTK/ParaView symmetric-tensor order XX, YY, ZZ, XY, YZ, XZ of the variable names - correct as read (author-confirmed; OpenFOAM's own storage order is XX, XY, XZ, YY, YZ, ZZ)
 UPrime2MeanYY = DataFloat(:,13);
 UPrime2MeanZZ = DataFloat(:,14);
 UPrime2MeanXY = DataFloat(:,15);
 UPrime2MeanYZ = DataFloat(:,16);
 UPrime2MeanXZ = DataFloat(:,17);
 epsilonRaw = DataFloat(:,18);  % column 18: turbulence dissipation rate epsilon [m^2/s^3]
-kRaw = DataFloat(:,28);  % column 28: turbulent kinetic energy k [m^2/s^2] (columns 19-27 skipped: presumably the three force.turbine<N> vector fields, since ParaView writes the arrays in ASCII-alphabetical order Points, U, UMean, UPrime2Mean, epsilon, force.*, k, nut, p, pMean, pPrime2Mean; pMean and pPrime2Mean would then be columns 31 and 32)
+kRaw = DataFloat(:,28);  % column 28: turbulent kinetic energy k [m^2/s^2] (columns 19-27 skipped - correct as read, author-confirmed; presumably the three force.turbine<N> vector fields, since ParaView writes the arrays in ASCII-alphabetical order Points, U, UMean, UPrime2Mean, epsilon, force.*, k, nut, p, pMean, pPrime2Mean; pMean and pPrime2Mean would then be columns 31 and 32)
 nutRaw = DataFloat(:,29);  % column 29: eddy viscosity nu_T [m^2/s]
 pRaw = DataFloat(:,30);  % column 30: kinematic pressure p [m^2/s^2]
 pMeanRaw = DataFloat(:,30);  % NOTE: also column 30, so pMean equals p here

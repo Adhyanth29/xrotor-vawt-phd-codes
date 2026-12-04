@@ -2,8 +2,8 @@
 % (D = H = 160 m, c = 4 m, U_inf = 10 m/s as set below; case Ming_rotor/L005_NDS with a polar file NACA0025_5e6; 'NDS'
 % presumably = no dynamic stall, 'L005' not explained),
 % compared with the author's own full-scale H-Rotor (D = 122.55 m, Phys. Fluids 2024). Exploratory/check script
-% (presumably a test of the 160 m H-Rotor set-up later used in the wind-farm study, JRSE 2026, where the rotor has
-% NACA0021 blades and polars at Re 1.5e7); Not linked to a publication.
+% (only used to inspect Ming Huang's polars; not related to the author's publications - confirmed by the author;
+% the JRSE 2026 farm rotor has NACA0021 blades and polars at Re 1.5e7).
 % Sections: (1) u/U_inf on Y-Z planes X/L = 1, 3, 5, 7 for Ming's rotor (4 x 1 tiles); (2) streamwise vorticity
 % omega_x D/U_inf (4 x 3 tiles) - this block was copied from the X-Rotor script and references variables that do
 % not exist here (x_lower, yq, zq, D_x, y_quiver, z_quiver, path_name), so it errors as is; (3) u/U_inf for the

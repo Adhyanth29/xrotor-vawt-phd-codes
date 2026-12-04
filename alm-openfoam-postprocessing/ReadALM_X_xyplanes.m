@@ -10,7 +10,7 @@
 %   pressure [m^2/s^2]; X [m]; Y and Z [m] returned with reversed sign (Y = -Y_csv, Z = -Z_csv).
 % Called by create_data_XROTOR_full.m and create_data_XROTOR_full_3xinline.m (files ..._zh_1.csv, i.e. a horizontal
 % plane, for the WindTech 2023 conference plots).
-% Open question: why Y and Z are negated here (coordinate convention of those older cases?).
+% Y and Z are negated for plotting, i.e. to set the orientation of the figures (author-confirmed).
 %% Post processing code for ALM + OpenFOAM --- X-type vs H-type
 % Function to Read the csv files for X type
 function [U, V, W, epsilon, k, p, X, Y, Z] = ReadALM_X_xyplanes(filename, D, timestep_mask)

@@ -23,7 +23,8 @@
 % lines above it; as stored, the function therefore stops with an undefined-variable error unless those lines
 % are re-enabled. If they are re-enabled exactly as written (including 'yq = yq.*mask'), the end-point caveat
 % described in calculate_flux_kinetic_energy_farm.m applies here too; without any mask the integral runs over the
-% whole transverse extent of the grid while still being normalised by L_i.
+% whole transverse extent of the grid while still being normalised by L_i. Run note: the KE-flux section of
+% plotting_ALM_full_lower_pitched.m needs the mask lines of this function active.
 %%Function to evaluate the flux of mean kinetic energy
 
 function [geom_struct] = calculate_flux_kinetic_energy(geom_struct, xq, yq, U, AR, D, max, min, type)

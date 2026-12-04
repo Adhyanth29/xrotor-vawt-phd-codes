@@ -10,6 +10,8 @@ evidence) the publication and figures it supports, and functions, variables and 
 **No code was changed** for this release. Where a comment flags something with `NOTE`, it describes the code as
 stored (for example a hard-coded path, a script that needs a prepared workspace, or a possible issue); it is not a
 fix.
+Possible issues noticed while documenting the code, including ones that may affect published figures, are
+collected in [POSSIBLE_ISSUES.md](POSSIBLE_ISSUES.md).
 
 Not every script belongs to a publication. File headers say either which paper a script supports, and why, or
 "Not linked to a publication (exploratory / internal analysis)".
@@ -46,8 +48,8 @@ Not every script belongs to a publication. File headers say either which paper a
   [doi:10.1088/1742-6596/2767/7/072010](https://doi.org/10.1088/1742-6596/2767/7/072010).
 * A. Giri Ajay, PhD thesis, Delft University of Technology (2026).
 
-Related: the modified turbinesFoam library with coned-blade support,
-[Adhyanth29/turbinesFoam_coned_blades](https://github.com/Adhyanth29/turbinesFoam_coned_blades). The WES 2024
+Related: the actuator-line simulations used [turbinesFoam](https://github.com/turbinesFoam/turbinesFoam); the
+coned-blade support developed for the X-Rotor has since been merged into the main turbinesFoam repository. The WES 2024
 benchmark data set is available at [doi:10.5281/zenodo.8208638](https://doi.org/10.5281/zenodo.8208638).
 
 ## Using the code
@@ -64,7 +66,7 @@ benchmark data set is available at [doi:10.5281/zenodo.8208638](https://doi.org/
   `python=3.9 numpy=1.23 scipy=1.10 matplotlib=3.4 pandas=1.5 xlrd xlwt openpyxl`, is recommended.
 * **MATLAB**: R2021b or later. Some scripts use MATLAB File Exchange packages that are not redistributed here; see
   [THIRD_PARTY.md](THIRD_PARTY.md).
-* **ALM simulations** used OpenFOAM v2106 / v2306 with the modified turbinesFoam library above.
+* **ALM simulations** used OpenFOAM v2106 / v2306 with turbinesFoam (including the coned-blade support).
 
 ## Coordinate and sign conventions (ALM and vortex-model papers)
 

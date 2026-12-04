@@ -27,9 +27,9 @@
 % Only the second-to-last simulated revolution is kept by the read functions (azimuth theta from
 % theta = t U_inf lambda / R, folded to 0..360 deg); mean() over it gives revolution-averaged values.
 % COEFFICIENTS (Eq. 6 of JRSE 2026): C_P = P / (0.5 rho A U_inf^3), C_T = T / (0.5 rho A U_inf^2). They
-% are read as written by turbinesFoam (not recomputed here), i.e. normalised with the free-stream
-% velocity and rotor area set in the case; according to the paper (Sec. III E, Appendix B) the global
-% U_inf = 10 m/s is used for every turbine (also for the waked T2, T3).
+% are read as written by turbinesFoam (not recomputed here). C_P and C_T of all turbines (also the waked T2, T3)
+% are normalised with the freestream velocity at hub height (confirmed by the author; U_inf = 10 m/s, paper Sec. III E,
+% Appendix B).
 % DEPENDENCIES: read_hrotor_performance_parameters_farm.m, calculate_hrotor_performance_parameters_farm.m
 % (-> read_polar_turbinesfoam.m, interpolate_Cl_Cd.m), hex2rgb.m.
 % HOW TO RUN: from this folder, section by section, after adapting the absolute paths.
@@ -315,8 +315,7 @@ for j = 1:3 %To cycle through the turbines
     path = sprintf('D:/ALM-OpenFOAM/Windfarm cases/Improved_H_rotor_3xinf_5Dx3D_pitch10_ABL/postProcessing/actuatorLineElements/250.0164/');
     [alm_pitchp10(j).fn, alm_pitchp10(j).ft, alm_pitchp10(j).alpha, alm_pitchp10(j).azimuth_new] = calculate_hrotor_performance_parameters_farm(path, polar_name, blade_span, rho, chord, D, U, tsr, n, A, n_el, flip_flag, pitch, j);
     % NOTE: for beta = +10 deg the force and alpha series are circularly shifted by half their length
-    % (about 180 deg of azimuth), presumably to align the blade-1 azimuth reference of this run (started
-    % from t = 250.0164 s) with the other two cases; the reason is not documented in the code.
+    % (about 180 deg of azimuth); the reason is not documented.
     alm_pitchp10(j).fn = circshift(alm_pitchp10(j).fn, floor(length(alm_pitchp10(j).fn)/2));
     alm_pitchp10(j).ft = circshift(alm_pitchp10(j).ft, floor(length(alm_pitchp10(j).ft)/2));
     alm_pitchp10(j).alpha = circshift(alm_pitchp10(j).alpha, floor(length(alm_pitchp10(j).alpha)/2));
@@ -459,8 +458,8 @@ exportgraphics(AngleofAttackAzimuth, append(path_name,'angle_of_attack_azimuth.e
 % enters the azimuth conversion theta = t U_inf lambda / R used to select the second-to-last
 % revolution: T1 at lambda = 4.5, T2 at global lambda = 3.05 (= same local TSR 4.5 as T1). The third
 % entry reads turbine3.csv of the same case with lambda = 4.5 and is labelled 'Turbine 2 - RPM'.
-% NOTE: the paper describes this case as two turbines and takes 'Turbine 2 - RPM' from the baseline
-% of Fig. 9; check what turbine3.csv of this case contains. Overwrites alm_pitch0(1:3) from above.
+% This is intended: the third turbine operates at the same local TSR as the reviewer's case, so its performance
+% equals that of the second turbine (author's explanation). Overwrites alm_pitch0(1:3) from above.
 % -----------------------------------------------------------------------------------------------
 
 tsr = [4.5, 3.05, 4.5];  % TSR per turbine entry, used only for the azimuth conversion

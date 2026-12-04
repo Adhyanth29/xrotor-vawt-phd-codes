@@ -107,7 +107,7 @@ for tsr = 5
         UpperMaskQB = ZCoordQB > 0;
         VAQB = (50/180 * pi) * (~UpperMaskQB) + (30/180 * pi) * (UpperMaskQB);
         % Divide QBlade's normal force by cos(gamma) to obtain the force normal to the coned blade (as in
-        % benchmark_data_storage.m; QBlade's value is presumably the horizontal component).
+        % benchmark_data_storage.m; QBlade exports the horizontal component - author-confirmed).
         NormalForceQB = NormalForceQB./cos(VAQB.');
         
         % QBlade element lengths along the blade [m] from mid-point differences of (r, Z), closed by the lower

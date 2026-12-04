@@ -6,9 +6,10 @@
 % Output: 'figures_publication/Secondary_Rotor_Thrust.eps' (top: streamwise drag of the secondary rotor,
 %         bottom: thrust along the secondary-rotor axis, both normalised by 0.5 rho U0^2 A_R).
 % Run from the 'Comparison of aerodynamic models' folder. pitch, tsr, rho and SaveFigures are not used.
-% NOTE (open question): omega below is the SECONDARY-rotor speed (2479.47 deg/s = 43.275 rad/s, Table C2), so
-% 'Azimuth'/'revs' and the 8-9 revolution window refer to secondary-rotor revolutions, while Fig. C1 is
-% described as over the primary rotor's azimuthal cycle (primary omega = 47.987 deg/s in ReadPFLOWFile.m).
+% NOTE: the author confirms that the plotted azimuth should be the PRIMARY-rotor angle (Fig. C1 of WES 2024 is
+% described over the primary rotor's azimuthal cycle; primary omega = 47.987 deg/s in ReadPFLOWFile.m). The stored code
+% converts time to angle with the SECONDARY-rotor speed (omega below = 2479.47 deg/s = 43.275 rad/s, Table C2), so
+% 'Azimuth'/'revs' and the 8-9 revolution window refer to secondary-rotor revolutions.
 % The normalisation uses U0 = 12 m/s while the PowerFLOW case was run at 12.5 m/s.
 % code to read the secondary rotor data
 clear all
@@ -40,7 +41,8 @@ FzRaw = DataFloat(:,4);
 
 clear DataFloat;
 
-% Time [s] -> angle [deg] using omega in deg/s; keep the 8 -> 9 revolution window and shift it to 0-360 deg
+% Time [s] -> angle [deg] using omega in deg/s (secondary-rotor speed as stored; the intended azimuth is the primary-rotor angle, see header);
+% keep the 8 -> 9 revolution window and shift it to 0-360 deg
 flow_time = small_time * TimeRaw;
 Azimuth = omega*flow_time;
 revs = Azimuth/360;

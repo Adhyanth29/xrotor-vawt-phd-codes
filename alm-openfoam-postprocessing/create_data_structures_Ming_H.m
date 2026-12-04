@@ -4,7 +4,7 @@
 % turbine later used in the JRSE 2026 wind-farm paper), case L005_NDS (per the original header: no dynamic stall,
 % with flow curvature; 'L005' not explained here). U_inf = 10 m/s, beta = 0. Interpolates the planes onto a regular
 % grid and saves them for plotting_ALM_Ming_full_H.m (presumably a test of the H-Rotor set-up before the farm runs).
-% Not linked to a publication (exploratory / internal analysis); possibly related to the JRSE 2026 set-up, not confirmed.
+% Only used to inspect Ming Huang's polars; not related to the author's publications (confirmed by the author).
 %
 % Expected inputs (hard-coded absolute path on drive O:):
 %   O:/ALM-OpenFOAM/Adhyanth_cases/Ming_rotor/L005_NDS/hvawt_Re5e6_xL_<n>.csv  YZ plane at X/L = n, n = 0..10

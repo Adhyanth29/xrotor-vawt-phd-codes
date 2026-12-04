@@ -8,7 +8,9 @@
 # and integrates slice power and thrust to rotor C_P and C_T. Per-slice, per-azimuth loads (F_n, F_t, M_p) and
 # inflow angle are returned for loads analyses. This is the 2DAC model of WES 2024 (Giri Ajay et al.,
 # Sect. 2.1.2: X-Rotor decomposed into independent 2D slices along the height, no vertical induction, Prandtl
-# tip-loss) and of XROTOR deliverable D2.4 (evidence for both: see the header of Actuator_Cylinder.py in this folder; D2.3 not confirmed). Driven by the notebooks in this folder
+# tip-loss): the published WES 2024 2DAC results were produced with this code (confirmed by the author), via
+# Scritp_calculate_solutions_Primary_Rotor.ipynb; it is also the model of XROTOR deliverable D2.4 (evidence: see the header
+# of Actuator_Cylinder.py in this folder; D2.3 not confirmed). Driven by the notebooks in this folder
 # (Scritp_calculate_solutions_*.ipynb, Script_evaluate_*.ipynb).
 #
 # Inputs: a blade description table (pandas DataFrame, typically read from Excel by the notebooks) with columns
@@ -106,7 +108,8 @@ def define_geometry_blade_description(blade_description, refinement=3):
 # not the induction of the 2DAC solution).
 # As coded: F_tip  = [2/pi * arccos(exp(-B/2 (r_tip - r)/r     * sqrt(1 + TSR^2/(1-a)^2)))]^0.5
 #           F_root = [2/pi * arccos(exp(-B/2 (r - r_root)/(1-r) * sqrt(1 + TSR^2/(1-a)^2)))]^0.5
-# NOTE: the code takes the square root of each factor ((...)**0.5), unlike the standard Prandtl factor;
+# This is the implemented formulation, considered correct by the author (author-confirmed); note that it takes the
+# square root of each factor ((...)**0.5) and uses a fixed a = 0.3, so it differs from the textbook Prandtl factor;
 # NaN values are set to 0.
 # Since r_R is the arc-length fraction of the whole table, for an X-Rotor table that lists the lower blade tip ->
 # root followed by the upper blade root -> tip (as in the example of XROTOR D2.4, Table 11) the two ends are the

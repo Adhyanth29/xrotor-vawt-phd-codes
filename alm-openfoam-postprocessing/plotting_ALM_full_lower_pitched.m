@@ -40,7 +40,7 @@
 %   y_quiver_*, z_quiver_*  - coarse Y-Z meshgrids [m] (spacing 0.125D) for velocity arrows
 %   x_lateral, h_lateral (i,j) - X-Z planes at Y/D = -0.5 (i=1, surface S1) and +0.5 (i=2, S3)
 %   x_vertical, h_vertical (i,j) - X-Y planes through the lower (i=1, S2) and upper (i=2, S4) blade tips:
-%       X-Rotor Z/D = -0.2806 and +0.5763, H-Rotor Z/D = -AR/2 and +AR/2
+%       X-Rotor Z/D = -0.2806 and +0.5763 (bottom/top planes around the blade-tip heights, author-confirmed), H-Rotor +-AR/2
 %   xq_lateral_*, zq_lateral_*, xq_vertical_*, yq_vertical_* - meshgrids [m] of those planes
 %       (X from -1.5L to 10L, transverse coordinate -1.5D..1.5D)
 %   Loads section: turbinesFoam postProcessing/actuatorLineElements/0/ csv files read from hard-coded
@@ -51,11 +51,15 @@
 %   calculate_flux_kinetic_energy.m, IDvortexLoc.m, create_HVAWT_3D.m, create_XROTOR_3D.m,
 %   calculate_hrotor_performance_parameters.m, calculate_xrotor_performance_parameters.m. MATLAB R2020a+
 %   (exportgraphics, name=value syntax).
-% How to run: run it SECTION BY SECTION (%% cells). Several exploratory sections reference variables that
-%   are not created in this script (D, xq_vertical, yq_vertical, x_lower, yq, zq, y_quiver, z_quiver, in,
-%   D_eq, circ_top) and are leftovers from older scripts (plotting_ALM_full.m / the data_structures_lower
-%   set of create_data_XROTOR_full_lower_pitched.m); they error unless those data are loaded manually.
-%   Each such section is marked 'STALE SECTION' below.
+% How to run: run it SECTION BY SECTION (%% cells). The sections that produce the published figures run with the
+%   data_structures_comparison/*.mat files loaded at the top. The sections 'Vertical momentum influx', 'Flux contours -
+%   lateral flux', 'Axial flux', 'Integrated flux' and 'Integration of advection' are leftovers from an older workflow
+%   (plotting_ALM_full.m / the data_structures_lower set of create_data_XROTOR_full_lower_pitched.m): before running
+%   them set 'D = D_x;', load data_structures_lower/x_lower, data_structures_lower/yq, zq, y_quiver and z_quiver
+%   (written by create_data_XROTOR_full_lower_pitched.m), and use xq_vertical_x / yq_vertical_x where the code
+%   writes xq_vertical / yq_vertical. Other exploratory sections also use variables not created here (in, D_eq,
+%   circ_top). Each such section is marked 'STALE SECTION' below. The 'Kinetic energy flux analysis' section needs
+%   calculate_flux_kinetic_energy.m with its mask lines active (see that file).
 % Coordinates (Phys. Fluids 2024): rotor centred at X = Y = 0; Z = 0 at the X-Rotor blade root (cross-beam)
 %   and at mid-height for the H-Rotor; Y > 0 windward, Y < 0 leeward. Cross-planes are plotted against
 %   Y/D, Z/D of each rotor; streamwise distance against X/L with L = sqrt(A) (A = 12 870 m^2 for both rotors).
@@ -1563,10 +1567,8 @@ xlim([-0.75 0.75])
 %% Calculate TI and mean flow for both the X-Rotor and H-Rotor
 % -----------------------------------------------------------------------------------------------
 % Mean-flow magnitude |U| = sqrt(u^2 + v^2 + w^2) [m/s] and turbulence intensity TI [%] from the
-% k-epsilon TKE k (kq): TI = sqrt(2k)/|U| * 100 as coded.
-% NOTE: the inline comment below says sqrt(2/3 k) but the code uses sqrt(2k); the paper (App. C) does
-% not state the definition (open question). For isotropic turbulence the usual definition is
-% sqrt(2k/3)/|U|; the coded value is sqrt(3) times larger.
+% k-epsilon TKE k (kq): TI = sqrt(2k)/|U| * 100, the intended definition for PoF 2024 Fig. 16 (author-confirmed).
+% (The original inline comment below says sqrt(2/3 k).)
 
 for i = 1:length(location)
     for j = 1:3
@@ -2108,7 +2110,8 @@ path_loads = sprintf('D:/ALM-OpenFOAM/Adhyanth_cases/H_rotor_full/P%g_full_new_e
 % Re = 1.5e7, the linear thickness taper); the order must match the element order expected by the
 % function. Hard-coded absolute paths (O: drive); the comments say 'Epsilon 5' but the case folders are
 % epsilon2 (eps/Delta_grid = 2 for the X-Rotor, as in the paper).
-% NOTE: the beta = 0 folder has no '_corrected' suffix, unlike the +-10 deg folders.
+% NOTE: the author confirms that X beta = 0 should come from the '_corrected' folder; the stored script reads the beta = 0
+% folder without the '_corrected' suffix (unlike the +-10 deg folders).
 polar_name = ['NACA0008_Re1p5e7'; 'NACA0009_Re1p5e7'; 'NACA0010_Re1p5e7'; ...
     'NACA0011_Re1p5e7'; 'NACA0012_Re1p5e7'; 'NACA0013_Re1p5e7'; ...
     'NACA0014_Re1p5e7'; 'NACA0015_Re1p5e7'; 'NACA0016_Re1p5e7'; ...
@@ -2233,7 +2236,7 @@ xlim([0, 360])
 % +0.6 at the rim). Quadrant labels UW/UL/DL/DW = upwind-windward/upwind-leeward/downwind-leeward/
 % downwind-windward. Exported as normal_load_polar.eps -> Phys. Fluids 2024 Fig. 4 (written to the
 % thesis figure folder set above).
-% NOTE: the X-Rotor curves here are divided by F_non_dim_h (H-Rotor swept area), not F_non_dim_x.
+% The X-Rotor curves here are divided by F_non_dim_h (H-Rotor reference force), not F_non_dim_x; this is intentional (author-confirmed).
 NormalLoadPolar = figure('position',[0,50,1000,500], 'renderer', 'painters');
 F_non_dim_h = (0.5*rho*U^2*A_h_swept);
 F_non_dim_x = (0.5*rho*U^2*A_x_swept);

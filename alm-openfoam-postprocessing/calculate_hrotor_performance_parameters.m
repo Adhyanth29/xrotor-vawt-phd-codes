@@ -101,7 +101,7 @@ end
 
 %% Obtaining Fn and Ft for the blade
 %Finding the Fn and Ft contribution of each blade element
-% Element normal and tangential forces [N], [n_t x n_el]: phi = alpha - pitch;
+% Element normal and tangential forces [N], [n_t x n_el]: phi = alpha - pitch (turbinesFoam default sign convention);
 % Fn = L cos(phi) + D sin(phi), Ft = L sin(phi) - D cos(phi) (positive = driving).
 Fn_element = lift.*cosd(alpha-pitch) + drag.*sind(alpha-pitch);
 Ft_element = lift.*sind(alpha-pitch) - drag.*cosd(alpha-pitch);

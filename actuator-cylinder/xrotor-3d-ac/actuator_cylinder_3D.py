@@ -1,8 +1,8 @@
 # actuator_cylinder_3D.py - first attempt at a 3D actuator-cylinder (AC) model for the coned X-Rotor (EXPLORATORY).
 #
 # Extends the author's 2D AC slice model (Actuator Cylinder - XROTOR - Adhyanth/actuator_cylinder_x.py, Madsen's
-# modified linear solution; possibly the model behind the 2DAC results of Giri Ajay et al., WES 9, 453-470, 2024 - not
-# confirmed which code version produced them) by
+# modified linear solution; not used for the published WES 2024 2DAC results, which used the ferreira-ac code -
+# author-confirmed) by
 #   * a vertical velocity component vz in the blade-normal velocity of coned elements,
 #   * a vertical volume force qz = qn*sin(cone angle),
 #   * a 3D point-force kernel (calc_terms) integrated over the cylinder surface instead of the 2D influence matrices.

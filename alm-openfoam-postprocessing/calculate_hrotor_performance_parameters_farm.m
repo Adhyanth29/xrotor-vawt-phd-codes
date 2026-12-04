@@ -56,7 +56,7 @@ for i = 1:n_el
     time = data(:,1);  % column 1: simulation time [s]
     root_dist = data(:,2);  % column 2: root_dist, element position along the blade (unused)
     v_rel = data(:,6);  % column 6: relative velocity magnitude [m/s]
-    alpha = data(:,8);  % column 8: angle of attack [deg]
+    alpha = data(:,8);  % column 8: angle of attack alpha_deg [deg] (Goude flow-curvature corrected by turbinesFoam, author-confirmed)
     end_effect_factor = data(1,15);  % column 15: turbinesFoam end-effect factor, first time step
 
     % My own interpolation of Cl and Cd
@@ -85,7 +85,7 @@ end
 
 %% Obtaining Fn and Ft for the blade
 %Finding the Fn and Ft contribution of each blade element
-% Element normal and tangential forces [N], [n_t x n_el]: phi = alpha - pitch;
+% Element normal and tangential forces [N], [n_t x n_el]: phi = alpha - pitch (turbinesFoam default sign convention);
 % Fn = L cos(phi) + D sin(phi), Ft = L sin(phi) - D cos(phi) (positive = driving).
 Fn_element = lift.*cosd(alpha-pitch) + drag.*sind(alpha-pitch);
 Ft_element = lift.*sind(alpha-pitch) - drag.*cosd(alpha-pitch);

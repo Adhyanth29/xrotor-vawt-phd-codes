@@ -9,8 +9,7 @@
 % plane, and 1x3 'conference' panels of velocity/vorticity.
 % Publication: the data structures are written by create_data_XROTOR_full.m, whose header says
 % 'WindTech2023 Conference plots'; the case folders (X_rotor_full/Xrotor_P<beta>, no 'lowerP' tag) are
-% presumably the earlier cases in which only the UPPER blades are pitched (as in TORQUE 2024; inferred
-% from the folder name, not stated in the code). This script is
+% the earlier cases in which only the UPPER blades are pitched (confirmed by the author). This script is
 % therefore the WindTech 2023 conference post-processing (X-Rotor only, X/D = 1,3,5,7). It is NOT the source
 % of the Phys. Fluids 36, 127161 (2024) figures (see plotting_ALM_full_lower_pitched.m) and the TORQUE 2024
 % X-vs-H figures come from plotting_ALM_X_vs_H.m. Exact figure numbers in the conference paper: undetermined.
@@ -30,10 +29,9 @@
 % Dependencies: brewermap.m (colormaps). Run from ALM-OpenFOAM/Adhyanth_cases/ in MATLAB (R2019b+ for
 %   tiledlayout).
 % Coordinates: rotor centred at Y = Z = 0, Z = 0 at the X-Rotor blade root (cross-beam). Most contour plots
-%   are drawn against (-yq, -zq), i.e. the sampled OpenFOAM Y and Z axes are mirrored for display; the
-%   momentum-term contours further down use (+yq, +zq). Which orientation corresponds to the paper
-%   convention (Y > 0 windward) is not stated in the code (open question).
-% Frontal-area outline used throughout (in units of D): root at Y = +-1/6 (r = 25 m), upper tips at
+% Coordinates: rotor centred at Y = Z = 0, Z = 0 at the X-Rotor blade root (cross-beam). Most contour plots
+%   are drawn against (-yq, -zq), i.e. Y and Z are negated for plotting to set the orientation of the figures
+%   (author-confirmed); the momentum-term contours further down use (+yq, +zq).
 %   Y = +-0.5, Z = (100 m/150 m)*cos(30 deg) = 0.577; lower tips at Y = +-0.5, Z = -(65 m/150 m)*cos(50 deg).
 %   The plot3(...,10*[1..]) calls draw this outline at height 10 so it lies above the surf in view(2).
 % =====================================================================================================

@@ -2,14 +2,14 @@
 % Lab-scale X-Rotor ALM sensitivity study (beta = 0): reads the wake planes for different kernel widths and
 % aerodynamic sub-models, interpolates them on a regular grid and saves one struct per case for
 % plot_ALM_lab_scale_X_rotor.m / plot_ALM_lab_scale_contour_epsilon_variation.m.
-% Lab-scale X-Rotor ALM case: D = 0.6 m (the 0.6 m lab-scale X-Rotor ALM validation study, thesis / paper in
-% preparation), U_inf = 2.7 m/s. 'Re8e4' / Re = 8e4 is the Reynolds-number tag of the CSV names (cf. the polar
+% Lab-scale X-Rotor ALM case: D = 0.6 m (the 0.6 m lab-scale X-Rotor ALM validation study of the PhD thesis / paper in
+% preparation), U_inf = 2.7 m/s. 'Re8e4' / Re = 8e4 is only a label (author-confirmed) in the CSV names (cf. the polar
 % name NACA0021_Re8e4_xfoil_ncrit8 in plot_ALM_lab_scale_rotor_performance.m); it is not the operating chord
 % Reynolds number: with c = 0.03 m and lambda = 5.55 set in that script, lambda*U*c/nu is about 3e4.
 % Folder-name codes: eps<e> = ALM kernel width eps/Delta_grid;
 % DS / NDS = dynamic-stall model on / off; FC / NFC = flow-curvature correction on / off (meanings confirmed by the
 % code comments in create_data_structure_X_rotor_lab_scale_eps_variation.m); xD_<n> = YZ plane at X/D = n, n = 0..10.
-% Not linked to a publication (unpublished 0.6 m lab-scale ALM study; possibly related to the PhD thesis, not confirmed).
+% Part of the PhD thesis (lab-scale ALM validation), author-confirmed.
 %
 % Cases read (hard-coded absolute path O:/ALM-OpenFOAM/Adhyanth_cases/X_rotor_small/<folder>/xrotor_Re8e4_xD_<n>.csv):
 %   x_eps1          XRotor_pitch0_eps1                         eps/Delta_grid = 1

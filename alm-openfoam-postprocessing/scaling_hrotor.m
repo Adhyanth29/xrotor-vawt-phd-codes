@@ -64,7 +64,7 @@ chord_h = slope(CT_x);  % equivalent H-Rotor chord [m]
 %% Plot figure chord to thrust relation
 path_name = "../../Publications/Journals/Wake recovery of X-Rotor with lower blade pitch/figures/";
 % H-Rotor solidity as defined in PoF 2024 Sec. II B: sigma_H = N c_H / D (here N = 2). For reference,
-% 2*4.61/122.55 = 0.075, whereas PoF 2024 Table I lists sigma = 0.05 for the H-Rotor (not resolved here).
+% 2*4.61/122.55 = 0.075; the author confirms the code value is correct as it is. PoF 2024 Table I lists sigma = 0.05 for the H-Rotor.
 % solidity_hrotor = 2*chord/D_h; 
 
 % solidity_marker = 2*chord_h/D_h;

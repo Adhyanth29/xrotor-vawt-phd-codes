@@ -118,7 +118,7 @@ for tsr = 5
         UpperMaskQB = ZCoordQB > 0;
         VAQB = (50/180 * pi) * (~UpperMaskQB) + (30/180 * pi) * (UpperMaskQB);
         % Divide QBlade's normal force by cos(gamma) to obtain the force normal to the coned blade (as in
-        % benchmark_data_storage.m; QBlade's value is presumably the horizontal component).
+        % benchmark_data_storage.m; QBlade exports the horizontal component - author-confirmed).
         NormalForceQB = NormalForceQB./cos(VAQB.');
         % Span coordinate [m] = Z/cos(gamma): distance from the root along the coned blade (Z measured from the
         % root at Z = 0), made positive on the lower blade.

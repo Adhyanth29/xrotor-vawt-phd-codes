@@ -8,12 +8,11 @@
 # onto the horizontal slice, a Prandtl tip-loss factor (tip_correction) applied to the induced velocities, and a
 # per-azimuth pitch offset added to the angle of attack before the polar look-up (polar_pitch).
 # Implements the 2DAC method described in WES 2024 (Giri Ajay et al., 'Aerodynamic model comparison for an X-shaped
-# VAWT', doi:10.5194/wes-9-453-2024, Sect. 2.1.2). Not linked to a publication by direct evidence: possibly related to the
-# WES 2024 2DAC results, not confirmed. (The workbooks read by that paper's benchmark_data_storage.m are named
-# 'case_XRotor_Uinf_12_tsr_40._pitch_0.xls', i.e. the np.array2string naming and test matrix of
-# '../Carlos AC Code/Calculations/Scritp_calculate_solutions_Primary_Rotor.ipynb'; x_rotor_main.py in this folder is set
-# up for the lab-scale rotor.) The XROTOR H2020 deliverables (D2.3/D2.4/D2.6) also report actuator-cylinder results;
-# which code version produced those is not documented here.
+# VAWT', doi:10.5194/wes-9-453-2024, Sect. 2.1.2). Not used for the published WES 2024 results (those used the ferreira-ac code, i.e. '../Carlos AC Code/Calculations'; confirmed by the author).
+# (The workbooks read by that paper's benchmark_data_storage.m are named 'case_XRotor_Uinf_12_tsr_40._pitch_0.xls', i.e. the
+# np.array2string naming and test matrix of '../Carlos AC Code/Calculations/Scritp_calculate_solutions_Primary_Rotor.ipynb';
+# x_rotor_main.py in this folder is set up for the lab-scale rotor.) The XROTOR H2020 deliverables (D2.3/D2.4/D2.6) also
+# report actuator-cylinder results; which code version produced those is not documented here.
 #
 # Non-dimensional frame used inside actuator_cylinder(): radius R = 1, U_inf = 1, rho kept (default 1.225), so
 # chord = c/R, omega = lambda_local, and blade forces come out per unit blade span in units of U_inf^2*R
@@ -515,8 +514,8 @@ def actuator_cylinder(b, tsr, c_r, ang_norm, polar, polar_pitch, theta_p, n, tip
         # NOTE on the index: with theta_i = (i + 1/2) d_theta the panel at the same y on the upwind side is i = n-1-j
         # (theta_{n-1-j} = 2 pi - theta_j), which is what the reference codes of B. LeBlanc and C. Simao Ferreira use.
         # Here n-j is used, i.e. the upwind panel one step (d_theta) closer to theta = 180 deg, and for j = n/2 the term
-        # cancels (qn[j] - qn[j]). Kept as written; it only alters the downwind-half induction term (expected to be a small
-        # effect at n = 72, not confirmed).
+        # cancels (qn[j] - qn[j]). Kept as written; it only alters the downwind-half induction term (expected to be a small effect
+        # at n = 72, not quantified here). It does not affect the WES 2024 results, which used the ferreira-ac code (author-confirmed).
         if f>1:
             for j in np.arange(int(n/2), n):
                 wx[j] = wx[j] + qn[j] - qn[n - j]  # NOTE: mirror index n-j; the same-y upwind panel is n-1-j (see above)

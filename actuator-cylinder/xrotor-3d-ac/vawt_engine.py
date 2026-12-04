@@ -5,7 +5,7 @@
 # Adapted from Carlos Simao Ferreira's VAWT_simulation_engine.py ('Carlos AC Code/Calculations'): geometry returned
 # as a dict, Prandtl factor with TSR*r_R, a single polar for all elements and a Cp/Ct-vs-height figure; it imports
 # actuator_cylinder_3D instead of the 2D AC (2D counterpart: 'Actuator Cylinder - XROTOR - Adhyanth/vawt_engine.py',
-# possibly related to the WES 2024 2DAC results, not confirmed).
+# not used for the published WES 2024 results, which used the ferreira-ac code; author-confirmed).
 # Not linked to a publication (exploratory / internal analysis).
 # Used by x_rotor_main.py. Units: SI (m, m/s, rad/s, N/m) unless stated.
 
@@ -92,7 +92,7 @@ def define_geometry_blade_description(blade_description, refinement=3):
 # Prandtl tip and root loss factors (BEM form) at normalised position r_R:
 #   F_tip  = sqrt( 2/pi * arccos( exp( -B/2 (R_tip - r)/r * sqrt(1 + (TSR r)^2/(1 - a)^2) ) ) )
 #   F_root = sqrt( 2/pi * arccos( exp(  B/2 (R_root - r)/r * sqrt(1 + (TSR r)^2/(1 - a)^2) ) ) )
-# (note the square root applied to the classical factor). nan values are set to 0. With rootradius_R = 0, as called
+# (implemented formulation, considered correct by the author; it differs from the textbook factor by the square root). nan values are set to 0. With rootradius_R = 0, as called
 # in model(), (R_root - r)/r = -1, so F_root does not go to 0 towards r_R = 0.
 # Returns (F_root*F_tip, F_tip, F_root). Used by model() with the normalised blade coordinate as r_R.
 def PrandtlTipRootCorrection(r_R, rootradius_R, tipradius_R, TSR, NBlades, axial_induction):
@@ -118,7 +118,7 @@ def PrandtlTipRootCorrection(r_R, rootradius_R, tipradius_R, TSR, NBlades, axial
 # per-element-and-azimuth fn, ft [N/m], mp [N m/m], alpha [deg] (shape (n_elements, n_el)), and per-element
 # cp_local, ct_local [-] and area_local [m^2].
 # Uses actuator_cylinder_3D.actuator_cylinder (EXPLORATORY 3D AC). The 2D counterpart is
-# 'Actuator Cylinder - XROTOR - Adhyanth/vawt_engine.py' (possibly related to the published 2DAC results, not confirmed).
+# 'Actuator Cylinder - XROTOR - Adhyanth/vawt_engine.py' (not used for the published WES 2024 2DAC results; author-confirmed).
 def model(height, radius,dheight, chord, angle_to_normal, bladelength ,  blades, n_el, polars, polar_angle_pitch, omega ,wind, rho = 1.225, ds_flag = 0):
     # Runs the model and returns the overall rotor CP.
     # operates by dividing the turbine into elements specified by the given nodes

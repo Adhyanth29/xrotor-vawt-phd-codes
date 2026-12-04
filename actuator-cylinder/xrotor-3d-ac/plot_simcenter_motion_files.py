@@ -61,7 +61,7 @@ def main():
   #  flex.loc[:, 'd_const_205'] = pd.read_csv(folder + 'deformation_upper_b1_tip_const_load_235rpm.csv', skiprows=15, usecols=[1], names=['fn_ub1'])
     
     # Convert time to azimuth [deg] from t0 = 26.024 s at 205 rpm: theta = (t - t0)*(205/60)/2*360.
-    # NOTE: the factor 1/2 is not explained (open question). After this line the column 'time' holds azimuth,
+    # NOTE: the factor 1/2 and the choice of t0 are not documented. After this line the column 'time' holds azimuth,
     # although the later plots label it 'Time (s)' and use xlim 29..31.
     flex['time'] = (flex['time'] - 26.024)*(205/60)/2*360
     

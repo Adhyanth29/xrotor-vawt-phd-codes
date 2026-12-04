@@ -38,7 +38,9 @@
 %                IndW vertical (= CACTUS IndV, the rotation-axis direction); used for WES 2024 Figs. 13-14
 %   CP, CT       rotor power and thrust coefficients of the last revolution [-]
 %   Span_coord   signed span coordinate [m], Nel x 1: negative for lower-blade elements, positive for upper
-%                (NOTE: built from UpperMask/SpanCoord as lower elements then upper elements)
+%                (NOTE: built from UpperMask/SpanCoord as lower elements then upper elements, i.e. it implies the
+%                element order lower tip -> root -> upper tip; the author recalls the CACTUS order as top to bottom
+%                (upper blade first) - check XRot.geom)
 function [Azimuth,AoA,Z,Normal,Tangential,Ur,SpanCoord,RadL,ElementSpan, IndU, IndV, IndW, CP, CT, Span_coord] = ReadCACTUSFile(filename,Geofilename,Powerfilename,rho,Nel,R,U0,pitch, azimuth_fixed_cactus)
 
 % --- Blade geometry from the CACTUS .geom file: chord and element span (dimensional) ---

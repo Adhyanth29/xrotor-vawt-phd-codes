@@ -6,8 +6,8 @@
 % Input : polar file 'NACA_0021_single_15e5' (columns alpha [deg], Cl, Cd, Cm25 [-]; readmatrix skips the text
 %         header) in a hard-coded absolute folder on drive O: (author's machine).
 % Output: NACA0021_1p5e5_1p5times.dat in the working directory.
-% NOTE: the first comment says 'double', the code uses a factor 1.5 (+50 %); WES 2025 Appendix A text
-% mentions an increase of 15 %. Check which factor was used for the published case.
+% NOTE: the author confirms that +15 % (WES 2025 Appendix A) is the published/intended increase; the stored code
+% scales Cl and Cd by 1.5 (+50 %; its first comment says 'double').
 % NOTE: the header written below is fixed text (Re = 1.5e5, LB slope 5.371 /rad, critical Cl +-1.031); it is
 % not recomputed from the scaled polar. The base polar and header are for Re = 1.5e5, whereas the main runs of
 % WES 2025 use an XFOIL polar at Re = 8.1e4 (Ncrit = 4).

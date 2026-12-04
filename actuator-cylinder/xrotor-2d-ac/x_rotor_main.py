@@ -4,8 +4,8 @@
 # (vawt_engine.model -> actuator_cylinder_x.actuator_cylinder), writes a results workbook and, for the one-way
 # aero -> structure coupling, a time series of blade point loads for Simcenter (structural/motion model of the
 # scaled X-Rotor), including a start-up rpm ramp.
-# Not linked to a publication by direct evidence. The same type of model is described as '2DAC' in WES 2024 (Giri Ajay et al., 'Aerodynamic model comparison for an
-# X-shaped VAWT', doi:10.5194/wes-9-453-2024) and in the XROTOR deliverables D2.3/D2.4 - possibly related, not confirmed (see actuator_cylinder_x.py header); the settings in the
+# Not used for the published WES 2024 results (those used the ferreira-ac code, i.e. '../Carlos AC Code/Calculations'; confirmed by the author). The same type of model
+# is described as '2DAC' in WES 2024 (doi:10.5194/wes-9-453-2024) and in the XROTOR deliverables D2.3/D2.4; the settings in the
 # __main__ block below are those of the LAB-SCALE X-Rotor (D = 1.5 m at the tips, NACA0021 polar at Re 8.5e4,
 # U_inf = 4 m/s, lambda = 4, 2 blades) used for the Simcenter coupling.
 #

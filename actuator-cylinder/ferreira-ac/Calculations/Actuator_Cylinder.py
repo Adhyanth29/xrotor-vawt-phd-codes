@@ -9,9 +9,12 @@
 # induced velocities follow from influence integrals of Q_n, and the blade loads follow from blade-element
 # theory with tabulated polars. The X-Rotor is solved as a stack of independent slices (one call per slice,
 # see VAWT_simulation_engine.model), with a Prandtl-type tip/root loss factor passed in per slice.
-# Publication links: (1) WES 2024 (Giri Ajay et al., 'Aerodynamic model comparison for an X-shaped VAWT', Sect. 2.1.2, 2DAC) -
-# evidence: Scritp_calculate_solutions_Primary_Rotor.ipynb in this folder runs that paper's 2DAC test matrix and writes
-# workbooks named case_XRotor_Uinf_12_tsr_<10*TSR>._pitch_<pitch>.xls, the names read by the paper's benchmark_data_storage.m.
+# Publication links: (1) WES 2024 (Giri Ajay et al., 'Aerodynamic model comparison for an X-shaped VAWT', Sect. 2.1.2, 2DAC):
+# the published WES 2024 2DAC results were produced with this code (confirmed by the author), driven by
+# Scritp_calculate_solutions_Primary_Rotor.ipynb + VAWT_simulation_engine.py in this folder. File-name evidence: that notebook
+# runs the paper's 2DAC test matrix and writes workbooks named case_XRotor_Uinf_12_tsr_<10*TSR>._pitch_<pitch>.xls, the names
+# read by the paper's benchmark_data_storage.m. Geometry and polars of the published runs: XRotor_blade_control_points.xls and
+# one polar per blade section from polars/ (aerofoil named in the table, NACA0025 root -> NACA0008 tip, Re = 1.5e7, N_crit = 6).
 # (2) XROTOR H2020 deliverable D2.4 (performance and loads of the primary rotor) - evidence: the notebooks here write the
 # 'SimulationsOperationalCurve' database folder named in D2.4 and tables/figures matching it. Use for D2.3 is not confirmed.
 #
@@ -362,7 +365,7 @@ def dynamic_stall(alpha, time, chord, u_rel, polar, constants):
 #                          attack for the polar lookup; this is how blade pitch is applied in VAWT_simulation_engine
 #                          (pitch below = 0). With phi > 0 for inward flow, a positive value corresponds to the
 #                          leading edge rotated towards the rotation axis (the positive-pitch sense of WES 2024,
-#                          Sect. 2.2) - derived from the code, not stated in it
+#                          Sect. 2.2) - confirmed by the author (not stated in the code itself)
 #          pitch           geometric pitch [rad], subtracted from the inflow angle and used to rotate loads
 #          n_el            number of azimuthal elements [-]
 #          tip_correction  Prandtl tip/root loss factor F of this slice [-]; induced velocities are divided by F

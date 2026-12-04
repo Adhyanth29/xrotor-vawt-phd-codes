@@ -220,8 +220,8 @@ plot3(Domain4(1,:)/D, Domain4(2,:)/D, Domain4(3,:)/D+0.01, 'k', LineStyle='-', L
 
 % Mesh-refinement boxes: cyan 'super refined' box = Zone 2 of the paper (cell size D/40), magenta
 % box = Zone 1 (D/20). NOTE: the limits drawn here (Zone 2: X/D -1.5..15, Z/D 0..3; Zone 1:
-% X/D -1.5..19, Z/D 0..5) differ from the streamwise extents quoted in Sec. II B of the paper
-% (Zone 2 -1.5D..1.5D, Zone 1 -1.5D..11D); check against the case's topoSet/refinement set-up.
+% X/D -1.5..19, Z/D 0..5) are a schematic representation for Fig. 1; the extents quoted in Sec. II B of the paper
+% (Zone 2 -1.5D..1.5D, Zone 1 -1.5D..11D) are the accurate values (author-confirmed).
 %Draw the super refined region
 
 % Box limits
@@ -753,10 +753,9 @@ exportgraphics(IsometricVorticityContour, sprintf('figures_farm/isometric_vort_c
 %% Calculate TI
 % -----------------------------------------------------------------------------------------------
 % Turbulence intensity for Fig. 12 (Appendix A), from the modelled TKE k of the k-epsilon model:
-%   TI = 100 * sqrt(2 k) / |U|  [%],  |U| = magnitude of the local time-averaged velocity.
-% NOTE: the code uses sqrt(2*k), while the in-line comment and the usual isotropic definition use
-% sqrt(2/3*k) (sigma_u = sqrt(2k/3)); the plotted values are therefore larger by sqrt(3) than the
-% isotropic definition. plot_ALM_windfarm_single_turbine_tests.m uses sqrt(2/3*k)/U_inf instead.
+%   TI = 100 * sqrt(2 k) / |U|  [%],  |U| = magnitude of the local time-averaged velocity;
+% this is the intended definition for JRSE 2026 Fig. 12 (author-confirmed). (The original inline comment says sqrt(2/3*k);
+% plot_ALM_windfarm_single_turbine_tests.m uses sqrt(2/3*k)/U_inf.)
 % -----------------------------------------------------------------------------------------------
 
 for i = 1:length(location)
@@ -765,7 +764,7 @@ for i = 1:length(location)
         h_abl(i,j).U_mean = sqrt((h_abl(i,j).uq).^2 + (h_abl(i,j).vq).^2 + (h_abl(i,j).wq).^2);  % |U| = sqrt(u^2 + v^2 + w^2) of the time-averaged velocity [m/s]
         
         %Obtaining the turbulence intensity - sqrt(2/3 k) / U_mean
-        h_abl(i,j).TI = sqrt(2*h_abl(i,j).kq)./h_abl(i,j).U_mean*100;  % TI [%] (see NOTE above on sqrt(2k))
+        h_abl(i,j).TI = sqrt(2*h_abl(i,j).kq)./h_abl(i,j).U_mean*100;  % TI [%] = 100*sqrt(2k)/|U| (intended definition, see above)
        
     end
 end
@@ -774,7 +773,7 @@ end
 % -----------------------------------------------------------------------------------------------
 % Fig. 12 (Appendix A of JRSE 2026): isometric contours of TI [%] on the same planes; TI < 8 %
 % (the nominal inlet TI) is blanked, as stated in the caption. The threshold is applied to the
-% sqrt(2k)-based TI computed above (see the NOTE there on the definition).
+% sqrt(2k)-based TI computed above (definition: see there).
 % -----------------------------------------------------------------------------------------------
 IsometricTIContour = figure('position', [100, 100, 950, 800], 'renderer','OpenGL');
 
@@ -911,10 +910,10 @@ exportgraphics(IsometricTIContour, sprintf('figures_farm/isometric_TI_contour.pd
 %   y_c = int y dU dy dz / int dU dy dz,   z_c = int z dU dy dz / int dU dy dz,   dU = U_inf - u,
 % with negative dU (u > U_inf) set to 0. Stored as h_abl(i,j).wake_center_y / wake_center_z [m];
 % y_c is measured from the rotor axis (Y = 0), z_c from the ground (Z = 0).
-% NOTE: with sheared inflow dU > 0 below hub height even without turbines (and dU is clipped to 0
-% above it), so the inflow shear itself contributes to z_c (pulling it towards the ground); the same
-% background deficit, spread over the full 3D width, enters the denominator of y_c and pulls y_c
-% towards 0. The comment about the X-Rotor centroid below is a leftover.
+% With sheared inflow, dU > 0 below hub height even without turbines (and dU is clipped to 0 above it), so the
+% inflow shear itself contributes to z_c (pulling it towards the ground), and the background deficit, spread over the
+% full 3D width, enters the denominator of y_c. This implementation is the intended one (author-confirmed).
+% The comment about the X-Rotor centroid below is a leftover.
 % -----------------------------------------------------------------------------------------------
 %Calculating centroid of X-Rotor as the Z direction of wake center would be
 %offset
@@ -924,8 +923,8 @@ h_abl = calculate_wake_center(h_abl, yq_h_abl, zq_h_abl, location, U);  % adds w
 % -----------------------------------------------------------------------------------------------
 % Fig. 4 of JRSE 2026: y_c/D (top) and z_c/D (bottom) vs X/D for beta = -10 (orange), 0 (black),
 % +10 deg (cyan). Rotor centre: y_c/D = 0 and z_c/D = 110/160 = 0.69 in this (ground-based) Z.
-% NOTE: Sec. III B of the paper quotes z_c/D = 0.5 as the rotor-centre reference, which does not
-% correspond to the rotor centre in this ground-based Z (0.5D = 80 m); not confirmed.
+% Sec. III B of the paper quotes z_c/D = 0.5 as the rotor-centre reference (0.5D = 80 m in this ground-based Z);
+% the reference as implemented is the intended one (author-confirmed).
 % -----------------------------------------------------------------------------------------------
 lat_deflection_h = zeros(length(pitch),length(location));  % y_c/D, rows = pitch case, columns = X/D
 ax_deflection_h = zeros(length(pitch),length(location));  % z_c/D, rows = pitch case, columns = X/D
@@ -1385,7 +1384,8 @@ exportgraphics(SchematicFluxIntegration, 'figures_farm/schematic_flux_integratio
 % integral. For S2/S4 the range contains Y = 0, so from the second (i, j) pass on the recomputed mask
 % is all-true and f is no longer zeroed outside |Y| <= D/2; the result is then about
 % int f dY - 80 m * [f(-D/2) + f(+D/2)] (first pass, S2 at beta = -10: 40 m instead of 80 m).
-% ke_flux and re_flux (Figs. 7-8) therefore differ from the plain integral over the rotor extent.
+% ke_flux and re_flux therefore differ from the plain integral over the rotor extent. The published JRSE 2026 Figs. 7-8
+% were produced with these helpers as stored (author-confirmed), so this NOTE applies to them.
 % Also note that <u'v'>, <u'w'> contain only the resolved (URANS) unsteadiness; the modelled
 % Reynolds stress of the k-epsilon closure (-nu_t times the mean strain) is not included.
 % -----------------------------------------------------------------------------------------------

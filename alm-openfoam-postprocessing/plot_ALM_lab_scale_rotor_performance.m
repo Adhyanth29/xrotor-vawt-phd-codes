@@ -1,7 +1,7 @@
 % plot_ALM_lab_scale_rotor_performance.m - ALM (turbinesFoam) blade loads and angle of attack of the lab-scale
-% X-Rotor with 0.6 m tip diameter. Not linked to a publication; possibly related to an unpublished study (path_name
-% points to a Publications/Journals folder 'Validation of lab scale X-Rotor (0.6m) wake with CACTUS and ALM', but no
-% active export uses it) - not confirmed.
+% X-Rotor with 0.6 m tip diameter. Part of the PhD thesis (lab-scale ALM validation), author-confirmed. (path_name
+% points to the Publications/Journals folder 'Validation of lab scale X-Rotor (0.6m) wake with CACTUS and ALM', but no
+% active export uses it.)
 % Three parts: (1) span-integrated normal and tangential force vs azimuth for several eps/Delta_grid and
 % dynamic-stall (DS) settings, normalised by 0.5 rho U^2 A; (2) streamwise thrust coefficient C_Tx vs azimuth;
 % (3) azimuth-span contour maps of the angle of attack alpha for two polar/DS set-ups (exported figure).
@@ -29,7 +29,7 @@ path_name = '../../Publications/Journals/Validation of lab scale X-Rotor (0.6m) 
 %% Rotor constants ALM X-Rotor
 % Polar file names (turbinesFoam format) for the 18 elements of each blade: the same NACA0021 XFOIL polar
 % (file label Re8e4, n_crit = 8) for all elements, since the lab-scale blades have a constant chord.
-% NOTE: 'Re8e4' is the label of the polar file, not the operating chord Reynolds number: with c = 0.03 m,
+% NOTE: 'Re8e4' is only the label of the polar file (author-confirmed), not the operating chord Reynolds number: with c = 0.03 m,
 % lambda = 5.55 and U = 2.7 m/s set below, lambda*U*c/nu is about 3e4 at the tip (nu = 1.5e-5 m^2/s) and lower inboard.
 % NOTE: the helper recomputes lift/drag from the file of THIS name in each case's system/ folder with a static
 % look-up (no dynamic-stall model). Whether that file is the polar actually used by the 'Sheldahl' and

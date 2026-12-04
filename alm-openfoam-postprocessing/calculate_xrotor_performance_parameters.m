@@ -4,7 +4,7 @@
 % plot_ALM_CACTUS_rotor_performance.m writes sensitivity_xrotor.eps into that paper's figure folder (Appendix A,
 % Fig. 14) and plotting_ALM_full_lower_pitched.m uses it for the normal-load polar and mean C_Tx/C_Ty (matching
 % PoF 2024 Fig. 4 / Table II by content; saved into the thesis figure folder in the stored script). Also called for
-% the lab-scale X-Rotor ALM (plot_ALM_lab_scale_rotor_performance.m; no publication link established here).
+% the lab-scale X-Rotor ALM (plot_ALM_lab_scale_rotor_performance.m; part of the PhD thesis, lab-scale ALM validation, author-confirmed).
 % [power_coeff, thrust_coeff, lat_thrust_coeff, Fn_limited_rotor, Ft_limited_rotor, azimuth_new, alpha_store] =
 %    calculate_xrotor_performance_parameters(path, polar_name, blade_span_upper, blade_span_lower, height_upper,
 %    height_lower, rho, chord_upper, chord_lower, D, U, tsr, n, A, n_el, flip_flag, pitch)
@@ -120,7 +120,7 @@ end
 
 %% Obtaining Fn and Ft for lower blade
 %Finding the Fn and Ft contribution of each blade element
-% Element normal/tangential forces [N], [n_t x n_el], with phi = alpha - pitch.
+% Element normal/tangential forces [N], [n_t x n_el], with phi = alpha - pitch (turbinesFoam default sign convention).
 Fn_element_lower = lift.*cosd(alpha-pitch) + drag.*sind(alpha-pitch);
 Ft_element_lower = lift.*sind(alpha-pitch) - drag.*cosd(alpha-pitch);
 
@@ -211,7 +211,7 @@ end
 %% Obtaining Fn and Ft for the upper blade
 %Finding the Fn and Ft contribution of each blade element
 
-% Element normal/tangential forces [N] for the upper blade, phi = alpha - pitch.
+% Element normal/tangential forces [N] for the upper blade, phi = alpha - pitch (turbinesFoam default sign convention).
 Fn_element_upper = lift_upper.*cosd(alpha-pitch) + drag_upper.*sind(alpha-pitch);
 Ft_element_upper = lift_upper.*sind(alpha-pitch) - drag_upper.*cosd(alpha-pitch);
 

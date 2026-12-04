@@ -20,10 +20,8 @@
 % Case naming (CACTUS output folders, from folder names and the plot labels in this script):
 %   low_resolution_flowfield_fine_phases   - 'default': no dynamic stall, 144 azimuthal steps/rev
 %   *_90_trailing_vortices, *_75p_bound_trailing_vortices - runs with a modified trailing / bound+trailing vortex
-%                                            setting (90 % / 75 %). The original script title says vortex
-%                                            'strengths', the paper (Appendix A) speaks of the vortex CORE size;
-%                                            presumably the CACTUS core-radius factors (VCRFB bound, VCRFT trailing)
-%                                            were changed - confirm with the CACTUS input files of these runs.
+%                                            CORE SIZE (90 % / 75 %; confirmed by the author - the original script
+%                                            title says 'strengths'), as in the paper (Appendix A).
 %   *_dynamic_stall, *_DS                  - LB dynamic stall on
 %   *_72_theta                             - 72 azimuthal steps per revolution
 %   *_80k_Re / _N7 / _N4                   - XFOIL polars at Re = 80k with Ncrit = 8 (per a commented legend) / 7 / 4
@@ -220,7 +218,7 @@ txt = 'CACTUS - increased Cl Cd';
 text(0, 0, 1.25, txt, Rotation=-12);
 
 %Experiment
-% PIV tile. Columns: 1-3 x, y, z (plotted /2 on X/D axes, i.e. stored in units of R), 4 u/U_inf.
+% PIV tile. Columns: 1-3 x, y, z (stored in units of R, author-confirmed; plotted /2 on X/D axes), 4 u/U_inf.
 ax4 = nexttile(tcl);
 folder_exp = 'Experimental_data_DBensason/Stitched_flow_fields_share/';
 for planes = 1:length(x_planes)
@@ -718,7 +716,7 @@ end
 % Constants for the load post-processing.
 rho = 1.225;  % air density [kg/m^3] used to dimensionalise CACTUS loads; cancels in F/(0.5*rho*U^2*A)
 pitch = 0;  % pitch offset beta [deg]
-Nel = 36;  % blade elements of blade 1 in the output (upper + lower)
+Nel = 36;  % blade elements of blade 1 in the output (upper + lower); 36 is the value used (author-confirmed)
 azimuthal_resolution = 144;  % azimuthal steps per revolution of the default runs; halved (72) for the *_72_theta runs below
 Area = 1.287;  % rotor frontal area A [m^2]
 F_non_dim = (0.5*rho*U^2*Area);  % force normalisation 0.5*rho*U_inf^2*A [N]
@@ -775,8 +773,8 @@ cactus_default = cactus; %Stores the values for the default
 clear cactus;
 
 %% Read CACTUS file for 90% trailing vorticity
-% Case with modified trailing vortex setting ('90% trailing vorticity', folder low_resolution_90_trailing_vortices;
-% presumably the trailing-vortex core-radius factor, see the header).
+% Case with modified trailing vortex CORE SIZE (90 %, author-confirmed; labelled '90% trailing vorticity', folder
+% low_resolution_90_trailing_vortices).
 path_cactus_90_t_vort = 'O:\CACTUS_data\low_resolution_90_trailing_vortices\';
 filenameCACTUS = append(path_cactus_90_t_vort, 'xrotor_U4_TSR40_pitch_0_ElementData.csv');
 filenamePowerCACTUS = append(path_cactus_90_t_vort, 'xrotor_U4_TSR40_pitch_0_RevData.csv');

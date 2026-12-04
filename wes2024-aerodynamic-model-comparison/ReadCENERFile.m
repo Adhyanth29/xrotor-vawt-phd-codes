@@ -52,7 +52,7 @@ function [cp, ct_new, power, thrust, Span, Azimuth, Fn_upper, Ft_upper, Fn_lower
     end
     
     
-    % Circularly shift by half a revolution (180 deg) and reverse the sign of all three components to map the
+    % Circularly shift by half a revolution (180 deg) and reverse the sign of all three components (intentional, author-confirmed) to map the
     % CENER azimuth/axes onto the azimuth reference of the momentum and vortex models
     %Doing this as CENER azimuth starts at 180 degrees relative to the
     %momentum and vortex models.
@@ -70,12 +70,10 @@ function [cp, ct_new, power, thrust, Span, Azimuth, Fn_upper, Ft_upper, Fn_lower
     % Cartesian -> blade normal/tangential forces at azimuth theta = azimuth*(i-1) for the upper blade (coned
     % 30 deg from the vertical): the horizontal radial component (-Fx sin(theta) + Fy cos(theta)) is weighted with
     % sin(30 deg) and Fz with cos(30 deg); tangential = Fx cos(theta) + Fy sin(theta).
-    % NOTE (open question, code left unchanged): the cone angle is measured from the vertical (WES 2024 Table 2;
-    % benchmark_data_storage.m projects the normal force of the other models onto the horizontal with cos(cone)).
-    % The unit normal of the upper blade in the (r, z) plane is then (cos 30, -sin 30), which would give
-    % F_n = F_r cos(30) - F_z sin(30). The line below uses F_r sin(30) - F_z cos(30) instead, i.e. the normal of a
-    % blade inclined 30 deg from the horizontal. ReadPFLOWFile.m uses the same weighting. Whether this is a
-    % sin/cos swap or a different angle convention of the supplied data could not be established; check before reuse.
+    % Intentional conversion (confirmed by the author): the CENER and PowerFLOW data were delivered in the partners' own angle and axis
+    % conventions, and this sin/cos weighting with the cone angle (together with the 180-deg shift and the sign flips above) brings
+    % them to the author's convention, so it differs from a projection that assumes the cone angle of WES 2024 Table 2 (from the
+    % vertical) in the supplied frame. ReadPFLOWFile.m uses the same weighting.
     for i = 1:(360/azimuth + 1)
         Fn_upper(:,i) = (-Fx_upper(:,i).*sind(azimuth*(i-1)).*sind(30) + Fy_upper(:,i).*cosd(azimuth*(i-1)).*sind(30) - Fz_upper(:,i).*cosd(30));
         Ft_upper(:,i) = (Fx_upper(:,i).*cosd(azimuth*(i-1)) + Fy_upper(:,i).*sind(azimuth*(i-1)));
@@ -134,8 +132,8 @@ function [cp, ct_new, power, thrust, Span, Azimuth, Fn_upper, Ft_upper, Fn_lower
     [Azimuth, ~] = meshgrid(Azimuth, Azimuth);
 
     % Cartesian -> normal/tangential for the lower blade (coned 50 deg from the vertical, pointing downwards):
-    % radial part weighted with sin(50 deg), Fz with +cos(50 deg). Same open question as for the upper blade:
-    % with the cone angle from the vertical the expected form is F_r cos(50) + F_z sin(50).
+    % radial part weighted with sin(50 deg), Fz with +cos(50 deg); intentional conversion from the partner's convention,
+    % as for the upper blade (author-confirmed).
     for i = 1:(360/azimuth + 1)
         Fn_lower(:,i) = (-Fx_lower(:,i).*sind(azimuth*(i-1)).*sind(50) + Fy_lower(:,i).*cosd(azimuth*(i-1)).*sind(50) + Fz_lower(:,i).*cosd(50));
         Ft_lower(:,i) = (Fx_lower(:,i).*cosd(azimuth*(i-1)) + Fy_lower(:,i).*sind(azimuth*(i-1)));

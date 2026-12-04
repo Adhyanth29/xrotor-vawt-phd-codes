@@ -12,8 +12,8 @@
 %   H-Rotor: O:/ALM-OpenFOAM/Adhyanth_cases/H_rotor_full/P<beta>_full_new_epsilon5_turb_refined/
 %   Folder names: P<beta> = upper-blade pitch [deg], lowerP<beta> = lower-blade pitch (same value), epsilon2 /
 %   epsilon5 = ALM Gaussian kernel width eps/Delta_grid = 2 (X) and 5 (H) at Delta_grid = D/40 (paper Sec. II and
-%   Appendix A); 'turb_refined' = presumably the D/40 mesh, refined 'to capture the turbulence' (Appendix A);
-%   'corrected' = meaning not stated in the script (open question).
+%   Appendix A); 'turb_refined' = turbine with refined blade elements and 'corrected' = corrected values (case re-run
+%   with corrections) - both per the author's recollection.
 %   Files: <rotor>_Re1.5e7_xL_<n>.csv  cross-stream YZ plane at X/L = n, n = 0..10, L = sqrt(A) = 113.4 m
 %          <rotor>_Re1.5e7_yD_<+-0.5>.csv  XZ plane at Y/D = -0.5 (leeward side) / +0.5 (windward side)
 %          <rotor>_Re1.5e7_zD_<z>.csv  XY plane at Z/D = z (bottom / top of the rotor); note that each rotor uses
@@ -93,8 +93,8 @@ end
 %% To read the vertical planes
 vertical = [-AR/2, AR/2];  % Z/D of the H-Rotor top/bottom planes = +-H/(2D)
 % Z/D of the X-Rotor planes: approx. lower and upper blade-tip heights relative to the cross-beam
-% (65.3 m*cos50deg/150 m = 0.280 and 100 m*cos30deg/150 m = 0.577). The hard-coded values differ from these in
-% the third decimal and add up to 0.8569 = AR, i.e. the two planes are H_xrotor = AR*D apart.
+% (65.3 m*cos50deg/150 m = 0.280 and 100 m*cos30deg/150 m = 0.577); the author chose them as the bottom and top planes around
+% the blade-tip heights (author-confirmed). They add up to 0.8569 = AR, i.e. the two planes are H_xrotor = AR*D apart.
 xrotor_vertical_locations = [-0.2806, 0.5763];  %These are hard coded as they are assymetric with respect to the vertical axis - also for simplicity
 pitch = -10:10:10;
 for i = 1:length(vertical)

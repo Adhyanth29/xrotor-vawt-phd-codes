@@ -1003,7 +1003,7 @@ caxis([-5, 5])
 % Blade-load post-processing of the final CACTUS setup (blade element output). Constants:
 rho = 1.225;  % air density used to dimensionalise CACTUS loads [kg/m^3]; cancels in F/(0.5*rho*U^2*A) (paper Table 1: 1.207)
 pitch = 0;  % pitch offset beta of this run [deg] (passed to ReadCACTUSFile to rotate upper-blade loads)
-Nel = 36;  % number of blade elements of blade 1 (upper + lower blade together) in the CACTUS output
+Nel = 36;  % number of blade elements of blade 1 (upper + lower blade together) in the CACTUS output; 36 is the value used (author-confirmed)
 azimuthal_resolution = 72;  % number of azimuthal steps per revolution of this run
 Area = 1.287;  % rotor frontal area A [m^2] (Table 1)
 F_non_dim = (0.5*rho*U^2*Area);  % force normalisation 0.5*rho*U_inf^2*A [N]
@@ -1018,9 +1018,11 @@ filenamePowerCACTUS = append(path_cactus_72_theta_DS, 'xrotor_U4_TSR40_pitch_0_R
 filenameTurbDefCACTUS = append(path_cactus_72_theta_DS, 'ScaledXRot_Pitch0.000000.geom');
 
 % ReadCACTUSFile returns, for blade 1 only (rows = elements in CACTUS element order; this script assumes the
-% lower-blade elements come first; columns = azimuth over the last revolution, first column duplicated at 360 deg):
+% lower-blade elements come first, as implied by the Span_coord construction in ReadCACTUSFile.m, i.e. lower tip -> root
+% -> upper tip; the author recalls the CACTUS order as top to bottom (upper
+% blade first) - check the .geom file; columns = azimuth over the last revolution, first column duplicated at 360 deg):
 %   Azimuth [deg], AoA alpha [deg], ZCoord element height [m], NormalForce F_n and TangentialForce F_t per unit
-%   span [N/m] (F_n sign as output by CACTUS; positive away from the rotation axis according to the paper,
+%   span [N/m] (F_n sign: CACTUS default convention for the element output, author-confirmed; positive away from the rotation axis according to the paper,
 %   Fig. 12 caption), Ur = relative velocity / U_inf [-],
 %   Span = spanwise distance of each element from the blade root [m], Radius = local radius [m],
 %   El_Len = element span length [m], Induction_U/V/W = induced velocity at the element (normalised by U_inf),
@@ -1041,7 +1043,7 @@ cactus.Torque = (cactus.TangentialForce).*cactus.Radius;  % torque per unit span
 % T' = -F_t*cos(theta) + F_n*cos(VA)*sin(theta), with VA = 0.
 % NOTE: (1) F_n acts perpendicular to the coned blade, so only F_n*cos(cone angle) (30 deg upper, 50 deg lower,
 % from the vertical) lies in the horizontal plane; with VA = 0 this factor is omitted. (2) The sign of the F_n
-% term depends on the F_n sign convention and the azimuth origin: for F_n positive away from the axis (paper,
+% term depends on the F_n sign convention (CACTUS default) and the azimuth origin: for F_n positive away from the axis (paper,
 % Fig. 12) and theta = 90 deg at the most upwind position, the outward normal there points upstream and the
 % term would be -F_n*sin(theta). Not verified against the CACTUS output; Thrust/Thrust_integrated are not
 % used in any figure of this script.

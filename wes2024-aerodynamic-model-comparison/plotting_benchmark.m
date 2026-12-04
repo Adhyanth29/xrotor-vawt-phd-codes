@@ -377,8 +377,11 @@ i = 2;
 % Draft of WES 2024 Fig. 13: CACTUS vertical induced velocity U_z/U_inf (Induction_W, already
 % normalised by U_inf in CACTUS) at the mid-span element of the upper and lower blade, lambda = 4.
 % Row index = CACTUS element of blade 1. For the span grid used with interp2 below to be monotonic, rows
-% presumably run from the lower-blade tip (1) to the root (18) and from the root (19) to the upper-blade
-% tip (36); rows 9 and 27 are therefore taken as the lower and upper mid-span elements.
+% run from the lower-blade tip (1) to the root (18) and from the root (19) to the upper-blade tip (36); rows 9 and 27
+% are therefore taken as the lower and upper mid-span elements.
+% CACTUS element order: the author recalls top to bottom (upper blade first); the Span_coord construction in
+% ReadCACTUSFile.m ([-SpanCoord(~UpperMask); SpanCoord(UpperMask)], lower elements listed first) implies lower tip -> root
+% -> upper tip; check XRot.geom.
 %% Vertical induction - integrated
 i = 2;
 % for i=1:3
@@ -433,7 +436,7 @@ i = 2;
 
     % Diagnostic (not saved, not in the paper): angle of attack minus pitch, i.e. inflow angle phi [deg]
     % for the upper blade, and angle of attack for the (unpitched) lower blade.
-    % NOTE: the upper-blade curves use element 36 (presumably the upper-blade tip), not 27 as in the
+    % NOTE: the upper-blade curves use element 36 (the upper-blade tip if the order of the note above holds), not 27 as in the
     % induction plot above, although the title says 'mid-span' - check which element was intended.
     %To show how much the inflow angle changes with vertical induction
     %Plot to show the vertical induction vs azimuth

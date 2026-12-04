@@ -2,7 +2,8 @@
 % Builds the wake-plane data structures of the full-scale X-Rotor ALM simulations (D = 150 m, U_inf = 12 m/s,
 % blade pitch offsets beta = -10, 0, +10 deg). Original purpose: WindTech 2023 conference plots; the cross-stream
 % planes X/D = 1, 3, 5, 7 are the same set shown in the TORQUE 2024 paper (H vs X wake recovery).
-% Simulations: turbinesFoam ALM (coned-blade fork) in OpenFOAM, pimpleFoam URANS with k-epsilon; planes sampled
+% Simulations: turbinesFoam ALM with the coned-blade modification (now merged into the main turbinesFoam repository,
+% github.com/turbinesFoam/turbinesFoam) in OpenFOAM, pimpleFoam URANS with k-epsilon; planes sampled
 % and exported to CSV with ParaView.
 %
 % Expected inputs (relative to the working folder):
@@ -11,8 +12,8 @@
 %                                                          documented here)
 %   P<beta> = blade pitch offset [deg] (positive = leading edge towards the rotation axis); Re1.5e7 = chord Reynolds
 %   number of the polars. CSV columns: see ReadALM_X.m / ReadALM_X_xyplanes.m.
-%   The folder name carries no lower-blade tag; presumably only the upper blades are pitched here, as in the
-%   TORQUE 2024 study (Phys. Fluids 2024, Sec. I: "only the upper blades are pitched" in the earlier work).
+%   Only the upper blades are pitched in these WindTech 2023 cases (confirmed by the author); the folder name carries
+%   no lower-blade tag (cf. Phys. Fluids 2024, Sec. I: "only the upper blades are pitched" in the earlier work).
 % Outputs: data_structures/{x, x_vertical, yq, zq, y_quiver, z_quiver, xq_vertical, yq_vertical}.mat and colour.mat;
 % read by plotting_ALM_full.m.
 %

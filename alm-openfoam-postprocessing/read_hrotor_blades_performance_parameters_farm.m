@@ -7,7 +7,7 @@
 %   turbine_count : turbine number N (1..3)
 % Outputs over one revolution: alpha_curve [deg] (column 6), rel_vel_curve [m/s] (column 5), azimuth_new [deg]
 % in [0, 360). Column meaning follows the turbinesFoam actuator-line output header (time, x, y, z, rel_vel_mag,
-% alpha_deg, ...); the values are blade-level quantities as written by turbinesFoam.
+% alpha_deg, ...); the values are blade-level quantities as written by turbinesFoam (alpha_deg is Goude flow-curvature corrected, author-confirmed).
 % Only referenced in commented-out code of plot_ALM_windfarm_rotor_performance.m (reviewer plots); the
 % element-based calculate_hrotor_performance_parameters_farm.m is used instead.
 % Not linked to a publication (only referenced in commented-out code).

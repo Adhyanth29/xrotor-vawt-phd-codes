@@ -1,7 +1,7 @@
 % plot_ALM_lab_scale_X_rotor.m - wake validation figures for the lab-scale X-Rotor (0.6 m tip diameter) ALM
-% (turbinesFoam) simulations against the wind-tunnel measurements ('Experiment'). Not linked to a publication;
-% possibly related to the PhD thesis (an unused variable path_thesis points to Publications/Thesis/sensitivity_thesis;
-% the figures are saved to figures_sensitivity) - not confirmed.
+% (turbinesFoam) simulations against the wind-tunnel measurements ('Experiment'). Part of the PhD thesis (lab-scale ALM validation), author-confirmed.
+% (An unused variable path_thesis points to Publications/Thesis/sensitivity_thesis; the figures are saved to
+% figures_sensitivity.)
 % Figures (all u/U_inf on cross-stream Y/D-Z/D planes unless stated):
 %   1. epsilon_sensitivity.png  - 3 x 5 tiles: rows X/D = 1, 3, 5; columns experiment, ALM eps/Delta_grid = 1, 2, 3, 4.
 %   2. dynamic_sensitivity.png  - 3 x 4: experiment, ALM baseline (no dynamic stall), with dynamic stall, with
@@ -30,7 +30,7 @@
 % Coordinates: rotor centred at Y = 0, Z = 0 at the blade root (cross-beam).
 % Operating point: lambda = 5.55 (plot_ALM_lab_scale_rotor_performance.m), U = 2.7 m/s, c = 0.03 m, i.e. a tip chord
 % Reynolds number lambda*U*c/nu of about 3e4 (nu = 1.5e-5 m^2/s). 'Re8e4' in the data file / polar names of the
-% underlying cases is a label only, not the operating Reynolds number.
+% underlying cases is a label only (author-confirmed), not the operating Reynolds number.
 % Which side is windward (Y > 0 in the papers) has not been verified for these lab-scale cases.
 clear all
 

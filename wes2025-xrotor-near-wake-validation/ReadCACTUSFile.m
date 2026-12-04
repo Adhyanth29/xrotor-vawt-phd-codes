@@ -24,7 +24,7 @@
 %   Azimuth      : azimuth theta of blade 1 [deg], 0..360
 %   AoA          : angle of attack at the quarter chord [deg]
 %   Z            : element height, paper frame (Z = 0 at the cross-beam, up positive) [m]
-%   Normal       : normal force per unit span F_n = 0.5*rho*U0^2*c*Ur^2*C_N [N/m] (sign as in CACTUS; WES 2025
+%   Normal       : normal force per unit span F_n = 0.5*rho*U0^2*c*Ur^2*C_N [N/m] (CACTUS default sign convention for the element output, author-confirmed; WES 2025
 %                  Fig. 12 states positive = away from the rotation axis)
 %   Tangential   : tangential force per unit span F_t = -0.5*rho*U0^2*c*Ur^2*C_T,element [N/m] (CACTUS sign flipped)
 %   Ur           : relative velocity magnitude normalised by U_inf [-]
@@ -150,7 +150,8 @@ Z = Z(:,I);
 RadL = RadL(:,I);
 Ur = Ur(:,I);
 
-% Signed spanwise coordinate: lower blade (Z < 0) negative, upper blade positive; lower elements listed first.
+% Signed spanwise coordinate: lower blade (Z < 0) negative, upper blade positive; lower elements listed first (i.e. it implies
+% the order lower tip -> root -> upper tip; the author recalls the CACTUS order as top to bottom - check the .geom file).
 Span_coord = [-SpanCoord(~UpperMask); SpanCoord(UpperMask)];
 
 %Condition to remove the second last column in few cases -> CACTUS

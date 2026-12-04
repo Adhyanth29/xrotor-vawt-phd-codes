@@ -9,7 +9,7 @@
 %   h_ti8_abl    Single_rotor_ABL_TI_8           ABL inflow, TI 8 %
 %   h_ti2        Single_rotor_no_ABL_TI_2        no ABL, TI 2 %
 %   h_ti8        Single_rotor_no_ABL_TI_8        no ABL, TI 8 %
-%   h_ti2_z0     Single_rotor_no_ABL_TI_2_ZD0    no ABL, TI 2 %, 'ZD0' (meaning not stated)
+%   h_ti2_z0     Single_rotor_no_ABL_TI_2_ZD0    no ABL, TI 2 %, 'ZD0' = rotor placed at Z/D = 0 (author-confirmed)
 %   h_ti2_abl    Single_rotor_ABL_TI_2_ZD0       ABL inflow, TI 2 %, 'ZD0'
 %   h_ti2_zm0p7  Single_rotor_no_ABL_TI_2_ZD-0.7 no ABL, TI 2 %, 'ZD-0.7'
 %   CSV column layout: see ReadALM_H_farm_single_turbine.m (keeps |Y| < 1.5D and 0 < Z < 2.5D).
@@ -248,7 +248,7 @@ end
 
 %Mesh grid - H-Rotor
 % Cross-stream grid: Y = -1.5D..1.5D, Z = 0..3D, step 0.005D [m]. Z = 0 is the ground in the ABL cases (rotor
-% centre at 110 m = 0.6875D, blade tips at 30 m and 190 m); the Z origin of the no-ABL / ZD cases is not stated.
+% centre at 110 m = 0.6875D, blade tips at 30 m and 190 m); 'ZD0' / 'ZD-0.7' = rotor placed at Z/D = 0 / -0.7 (author-confirmed).
 yq_h = -1.5*D:0.005*D:1.5*D;
 zq_h = 0*D:0.005*D:3*D;
 [yq_h, zq_h] = meshgrid(yq_h, zq_h);

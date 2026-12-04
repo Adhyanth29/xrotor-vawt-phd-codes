@@ -5,6 +5,7 @@
 % Re = 81e3; Jacobs (1931) and Sheldahl & Klimas (1981) experiments as markers, XFOIL polars of Melani et al.
 % (2019) dashed blue (the code plots their Ncrit = 11 curve), Sanvito et al. (2021) orange, XFOIL Ncrit = 4 used in the study solid red). The script
 % additionally draws the thin-airfoil line Cl = 2*pi*alpha.
+% The 0.6 m lab-scale ALM study of this folder is part of the PhD thesis (lab-scale ALM validation), author-confirmed.
 % Sections:
 %   1. read digitised datasets of Melani et al. (2019), AIP Conf. Proc. 2191, 020111 (columns: Jacobs, S&K, XFOIL
 %      Ncrit 7/9/11, each as alpha [deg], Cl pairs) and other polars (SNL 360-deg, Sanvito, a 9e4 polar of

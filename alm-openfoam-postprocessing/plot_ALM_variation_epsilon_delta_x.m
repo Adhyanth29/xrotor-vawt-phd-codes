@@ -8,7 +8,7 @@
 %          i = plane index into location = 0:10, j = 1 the single pitch case 0 deg), and the interpolation grids
 %          yq_h, zq_h, y_quiver_h, z_quiver_h [m], all written by create_data_structures_H_rotor_eps_variation.m
 %          (cases H_rotor_full/P0_full_mesh_control_attempt7_eps*, labelled 'D/20' in the original comments
-%          of plot_ALM_CACTUS_rotor_performance.m); colour.mat.
+%          of plot_ALM_CACTUS_rotor_performance.m; the author recalls the grid as likely D/40); colour.mat.
 %          Fields used: uq (u on yq/zq grid) and v_quiver, w_quiver (v, w on the coarse vector grid) [m/s].
 % Output : figure only; the exportgraphics call at the end is commented out.
 % NOTE: the source csv files of these planes are named ..._xL_<n>.csv (n = X/L, L = sqrt(A)), while the panel

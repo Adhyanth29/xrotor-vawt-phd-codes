@@ -26,6 +26,7 @@
 %     later (i, j) iterations, so the integrand is no longer masked there and the end segments become
 %     0.5*(a - 0)*(f_outside + f(a)) and 0.5*(0 - b)*(f(b) + f_outside); only (i, j) = (1, 1) differs.
 %   Removing the outside points (e.g. trapz(yq(mask(:,1),1), integrand(mask(:,1),:))) would give the plain integral.
+%   The published JRSE 2026 Fig. 7 was produced with this function as stored (author-confirmed), so this NOTE applies to it.
 %%Function to evaluate the flux of mean kinetic energy
 
 function [geom_struct] = calculate_flux_kinetic_energy_farm(geom_struct, xq, yq, U, AR, D, max, min, type)

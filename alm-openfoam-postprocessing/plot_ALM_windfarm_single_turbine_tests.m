@@ -16,9 +16,9 @@
 %   h_ti8       : case Single_rotor_no_ABL_TI_8      (uniform inflow, TI 8 %; tiles commented out)
 %   h_ti2_z0    : case Single_rotor_no_ABL_TI_2_ZD0  (uniform inflow, TI 2 %)
 %   h_ti2_zm0p7 : case Single_rotor_no_ABL_TI_2_ZD-0.7 (uniform inflow, TI 2 %)
-%   The suffixes ZD0 / ZD-0.7 denote a vertical placement (Z/D) in the mesh; from the rotor outlines
-%   drawn below, the rotor spans Z = 30..190 m in the ZD0 cases and Z/D = -0.5..0.5 (rotor centre at
-%   Z = 0, ground at Z/D = -0.7 according to the tile titles) in the ZD-0.7 case. Exact meaning not documented.
+%   The suffixes ZD0 / ZD-0.7 mean that the rotor is placed at Z/D = 0 and Z/D = -0.7 (author-confirmed); from the
+%   rotor outlines drawn below, the rotor spans Z = 30..190 m in the ZD0 cases and Z/D = -0.5..0.5 (rotor centre at
+%   Z = 0, ground at Z/D = -0.7 according to the tile titles) in the ZD-0.7 case.
 %   Fields: uq, vq, wq = time-averaged u, v, w [m/s]; vortq = omega_x = dw/dy - dv/dz [1/s];
 %   kq = modelled TKE k [m^2/s^2]; v_quiver, w_quiver = v, w on the coarse arrow grid.
 %   yq_h, zq_h [m]: Y -1.5D..1.5D, Z 0..3D (step 0.005D). NOTE: ReadALM_H_farm_single_turbine.m keeps
@@ -70,7 +70,7 @@ pitch = -10:10:10;  % not used (single-rotor cases have no pitch index)
 
 %% Calculating TI
 % Turbulence intensity TI = sqrt(2/3 k) / U_inf as a fraction [-] (isotropic estimate from the
-% modelled TKE, normalised by the reference velocity; plot_ALM_windfarm_ABL.m uses 100*sqrt(2k)/|U|
+% modelled TKE, normalised by the reference velocity; plot_ALM_windfarm_ABL.m uses 100*sqrt(2k)/|U| (the definition of the paper figures)
 % instead). Computed for four cases but not used in the plots below.
 for i = 1:length(location)
     h_ti2_abl(i).TI = sqrt(2/3*h_ti2_abl(i).kq)./U;

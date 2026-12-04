@@ -10,7 +10,7 @@
 %           9 header rows are skipped, then columns 1 = time-step counter, 2-4 = Fx, Fy, Fz, 5-7 = Mx, My, Mz
 %           of the whole blade (integrated over the blade) in PowerFLOW's coordinate system.
 % Outputs (column vectors over one revolution, Ns samples):
-%   cp       power coefficient from the blade moments about the rotation axis (see NOTE at that line) [-]
+%   cp       'power coefficient' from the blade moments about the rotation axis; NOTE: lacks the factor Omega (see NOTE at that line)
 %   ct       thrust coefficient T / (0.5 rho U^2 A), rho = 1.225, U = 12.5 m/s, A = 12870 m^2, mean over the
 %            revolution [-]
 %   power    0 (placeholder, not computed)
@@ -57,7 +57,7 @@ function [cp, ct, power, thrust, Azimuth, Fn_upper, Ft_upper, Fn_lower, Ft_lower
     % Yan's azimuth is phase shifted from other azimuth's by 180 degrees.
     % Rearranging the data to get correct azimuthal orientation
     
-    % Circular shift by half the samples (= 180 deg) and sign change of all components to align with the
+    % Circular shift by half the samples (= 180 deg) and sign change of all components (intentional, author-confirmed) to align with the
     % momentum/vortex models' azimuth and axis orientation
     midpoint = floor(length(Fx)/2);
     Fx = -[Fx(midpoint+1:end); Fx(1:midpoint)];
@@ -72,9 +72,8 @@ function [cp, ct, power, thrust, Azimuth, Fn_upper, Ft_upper, Fn_lower, Ft_lower
     % Cartesian -> blade normal/tangential for the upper blade (cone 30 deg from the vertical): radial horizontal
     % component (-Fx sin(theta) + Fy cos(theta)) weighted with sin(30 deg), Fz with cos(30 deg); tangential
     % Ft = Fx cos(theta) + Fy sin(theta).
-    % NOTE (open question, code left unchanged): same weighting as ReadCENERFile.m. With the cone angle measured
-    % from the vertical (WES 2024 Table 2) the expected form is F_n = F_r cos(30) - F_z sin(30), where
-    % F_r = -Fx sin(theta) + Fy cos(theta); the line below uses F_r sin(30) - F_z cos(30). See ReadCENERFile.m.
+    % Intentional conversion from PowerFLOW's own convention to the author's (confirmed by the author), the same
+    % weighting as in ReadCENERFile.m together with the 180-deg shift and sign flips above (see the note there).
     Fn_upper = (-Fx.*sind(Azimuth) + Fy.*cosd(Azimuth)).*sind(30) - Fz.*cosd(30); %
     Ft_upper = -(-Fx.*cosd(Azimuth) - Fy.*sind(Azimuth));
     
@@ -130,8 +129,8 @@ function [cp, ct, power, thrust, Azimuth, Fn_upper, Ft_upper, Fn_lower, Ft_lower
     My_lower = -[My(midpoint+1:end); My(1:midpoint)];
     Mz_lower = -[Mz(midpoint+1:end); Mz(1:midpoint)];
     
-    % Lower blade (cone 50 deg from the vertical, pointing downwards): F_r sin(50) + F_z cos(50) is used; with
-    % the cone angle from the vertical the expected form is F_r cos(50) + F_z sin(50) (same open question).
+    % Lower blade (cone 50 deg from the vertical, pointing downwards): F_r sin(50) + F_z cos(50) is used (intentional
+    % conversion from the partner's convention, author-confirmed).
     Fn_lower = (-Fx.*sind(Azimuth) + Fy.*cosd(Azimuth)).*sind(50) + Fz.*cosd(50); %
     Ft_lower = -(-Fx.*cosd(Azimuth) - Fy.*sind(Azimuth));
     
@@ -140,9 +139,9 @@ function [cp, ct, power, thrust, Azimuth, Fn_upper, Ft_upper, Fn_lower, Ft_lower
     thrust = -2*(Fx_upper + Fx);
     ct = mean(thrust./(0.5*1.225*12.5^2*12870));  % rho = 1.225 kg/m^3, U = 12.5 m/s, A = 12870 m^2
     
-    % NOTE: P = Q * Omega; this line divides the summed moments directly by 0.5 rho A U^3 without
-    % multiplying by the rotational speed (0.8375 rad/s), so the value is a torque-based quantity [s] unless
-    % the Mz columns already contain power. Check before reuse of pflow.cp.
+    % NOTE (code as stored): the Mz columns hold a MOMENT (confirmed by the author), and P = Q * Omega; this line
+    % divides the summed moments directly by 0.5 rho A U^3 without multiplying by the rotational speed Omega (0.8375 rad/s),
+    % so pflow.cp lacks the factor Omega (it is a torque-based quantity [s]). Check before reuse of pflow.cp.
     cp = -2*mean((Mz_upper + Mz_lower)/(0.5*1.225*12870*12.5^3)); %This calculates power from the moments of the rotor
 
 end

@@ -68,7 +68,7 @@ function [cactus, cactus_3D] = create_CACTUS_field_data_structures(path_cactus, 
 % %current one
 
 % Index of the CACTUS output file: rev*time_step full revolutions + the fraction phase/360 of one
-% revolution, in time steps (e.g. rev = 9, 72 steps, phase = 45 deg -> 648 + 9 = 657).
+% revolution, in time steps (e.g. rev = 9, 72 steps, phase = 45 deg -> 648 + 9 = 657); theta = 0 is file index rev*72 = 648 (author-confirmed).
 time_stamp = rev*time_step + phase*(time_step/360);
 
 % File name, e.g. xrotor_U4_TSR40_p_0_72_DS_80k_4_5p_FieldData_00657 ('00' prefix assumes a 3-digit index).

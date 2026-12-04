@@ -9,7 +9,7 @@
 % Expected inputs (hard-coded absolute path on drive O:):
 %   O:/ALM-OpenFOAM/Adhyanth_cases/H_rotor_full/P0_full_mesh_control_attempt7_eps<e>/hvawt_Re1.5e7_xL_<n>.csv
 %   eps<e> = eps/Delta_grid (2, 2p5 = 2.5, 3, 4); P0 = zero pitch; xL_<n> = YZ plane at X/L = n, n = 0..10,
-%   L = sqrt(A) = 113.4 m. The grid resolution of 'attempt7' is not stated in this script.
+%   L = sqrt(A) = 113.4 m. The grid of 'attempt7' is likely D/40 (author's recollection; not stated in this script).
 % Outputs: data_structures_test/{h_eps2, h_eps2p5, h_eps3, h_eps4, yq_h, zq_h, y_quiver_h, z_quiver_h}.mat and
 % colour.mat.
 %

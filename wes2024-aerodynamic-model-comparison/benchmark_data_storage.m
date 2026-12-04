@@ -22,7 +22,7 @@
 %   NormalMom = Fn*span [N m/m];
 %   <Quantity>Upper / <Quantity>Lower = sum over the elements of one upper / lower blade of quantity x El_Len,
 %   as a function of azimuth (torque [N m], thrust [N], NormalMom [N m], TangentialForce and NormalForce [N]).
-% Known issues (left unchanged): see NOTEs at lines with 'blade(i,j).ThrustLower' and 'cener_ansys.Fn'.
+% Possible issues (code left unchanged, see also POSSIBLE_ISSUES.md): see NOTEs at lines with 'blade(i,j).ThrustLower' and 'cener_ansys.Fn'.
 %% Function to make the data base and store them as quantities that can be called whenever required.
 clear all
 
@@ -132,7 +132,7 @@ for tsr = 3:5
         qblade(i,j).Radius = interp1(qblade(i,j).ZRaw,qblade(i,j).RadiusRaw,qblade(i,j).ZCoord).';
         qblade(i,j).UpperMask = qblade(i,j).ZCoord > 0;
         qblade(i,j).VA = (50/180 * pi) * (~qblade(i,j).UpperMask) + (30/180 * pi) * (qblade(i,j).UpperMask);
-        % NOTE (open question): the QBlade normal force is divided by cos(cone) here (see StoreQBladeValues.m)
+        % QBlade exports the horizontal component of the normal force; dividing by cos(cone) gives the blade-normal force (author-confirmed)
         qblade(i,j).NormalForce = qblade(i,j).NormalForce./cos(qblade(i,j).VA.');
         
         % Element lengths from central differences closed at the tips (r = 75 m; z = -42.1 m lower, 86.6 m upper)

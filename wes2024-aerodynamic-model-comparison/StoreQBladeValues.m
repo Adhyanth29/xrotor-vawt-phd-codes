@@ -38,8 +38,8 @@ for tsr = 4
         % Upper blade = stations with z > 0; cone angle from the vertical VA [rad]: 50 deg lower, 30 deg upper
         qblade_ntv(i,j).UpperMask = qblade_ntv(i,j).ZCoord > 0;
         qblade_ntv(i,j).VA = (50/180 * pi) * (~qblade_ntv(i,j).UpperMask) + (30/180 * pi) * (qblade_ntv(i,j).UpperMask);
-        % NOTE (open question): the QBlade normal force is divided by cos(cone angle) here, i.e. the exported value
-        % is treated as the horizontal projection of the blade normal force; confirm against the QBlade output definition.
+        % QBlade exports the horizontal component of the blade normal force, so dividing by cos(cone angle) gives the
+        % force normal to the coned blade (correct, confirmed by the author).
         qblade_ntv(i,j).NormalForce = qblade_ntv(i,j).NormalForce./cos(qblade_ntv(i,j).VA.');
         
         % Element length along the blade [m] from central differences of radius and height between neighbouring
@@ -115,8 +115,8 @@ for tsr = 4
         % Upper blade = stations with z > 0; cone angle from the vertical VA [rad]: 50 deg lower, 30 deg upper
         qblade_2pe(i,j).UpperMask = qblade_2pe(i,j).ZCoord > 0;
         qblade_2pe(i,j).VA = (50/180 * pi) * (~qblade_2pe(i,j).UpperMask) + (30/180 * pi) * (qblade_2pe(i,j).UpperMask);
-        % NOTE (open question): the QBlade normal force is divided by cos(cone angle) here, i.e. the exported value
-        % is treated as the horizontal projection of the blade normal force; confirm against the QBlade output definition.
+        % QBlade exports the horizontal component of the blade normal force, so dividing by cos(cone angle) gives the
+        % force normal to the coned blade (correct, confirmed by the author).
         qblade_2pe(i,j).NormalForce = qblade_2pe(i,j).NormalForce./cos(qblade_2pe(i,j).VA.');
         
         % Element length along the blade [m] from central differences of radius and height between neighbouring

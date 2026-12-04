@@ -111,7 +111,7 @@ for phase_search = 1:length(phase_list)
         z_exp = exp(:,3);
         U_exp = exp(:,4);
         Vortx_exp = exp(:,7);
-        % PIV planes are stored as 801 x 801 grids; coordinates /R, divided by 2 below to give /D.
+        % PIV planes are stored as 801 x 801 grids; coordinates in units of R (author-confirmed), divided by 2 below to give /D.
         xr = reshape(x_exp,[801 801]);
         yr = reshape(y_exp,[801 801]);
         zr = reshape(z_exp,[801 801]);

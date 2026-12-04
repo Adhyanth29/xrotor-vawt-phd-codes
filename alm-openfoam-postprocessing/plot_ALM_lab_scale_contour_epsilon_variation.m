@@ -1,7 +1,7 @@
 % plot_ALM_lab_scale_contour_epsilon_variation.m - lab-scale (0.6 m) X-Rotor ALM validation: 1 x 4 panel of
 % streamwise velocity u/U_inf on the cross-stream plane X/D = 1 for (1) the experiment, (2) ALM eps/Delta_grid = 2,
 % (3) ALM eps/Delta_grid = 2 with dynamic stall, (4) ALM eps/Delta_grid = 2 with dynamic stall and flow-curvature
-% correction; zero pitch. Not linked to a publication (exploratory / internal analysis of the lab-scale ALM cases).
+% correction; zero pitch. Part of the PhD thesis (lab-scale ALM validation), author-confirmed.
 % A final section plots the geometric angle of attack vs azimuth as a quick check.
 % Inputs : data_structures_lab_scale_test/x_eps*.mat (struct arrays x_*(i,j), i = plane index into location = 0:10
 %          (files ..._xD_<n>.csv, i.e. X/D = n), j = 1 = pitch 0) and the grids yq_x, zq_x, y_quiver_x, z_quiver_x [m],
@@ -15,7 +15,7 @@
 % of the DS_NFC_Re3e4 cases, columns j = -10/0/+10 deg). If that version is on disk, x_eps2(i,1) plotted as
 % 'eps/delta = 2' is the pitch -10 deg dynamic-stall case, not the pitch-0 baseline.
 % Operating chord Reynolds number is about 3e4 (lambda 5.55, U 2.7 m/s, c 0.03 m); 'Re8e4' in the source file names
-% is a label only.
+% is a label only (author-confirmed).
 clear all
 
 

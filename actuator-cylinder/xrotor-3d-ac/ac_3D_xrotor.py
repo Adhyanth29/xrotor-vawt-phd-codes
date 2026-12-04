@@ -454,7 +454,7 @@ def actuator_cylinder(b, tsr, c_r, ang_norm, polar, n, polar_pitch = 0, theta_p 
     # coefficient C_T = T/(0.5 rho U_inf^2 A) has q = C_T/2 (as in 3D_actuator_surface_test.ipynb; the cylinder notebooks
     # use C_T/4 on each of the two half surfaces). With q = ct, as here and in 3d_ac_plane.ipynb, 'ct' acts as
     # Delta p/(rho U_inf^2), i.e. a conventional C_T of 2*ct = 16/9: for a large plate the upstream induction tends to
-    # -ct/2 and the wake jump is -ct. Whether this was intended is not documented.
+    # -ct/2 and the wake jump is -ct. This load (and the tilted-plate load qx = -ct*cos(angle)) is as intended (author-confirmed).
     #Prescribed loading of CT and the rest will be performed
     #Thrust coeff
     ct = 8/9  # prescribed thrust coefficient [-]

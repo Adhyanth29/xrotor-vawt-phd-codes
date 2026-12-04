@@ -8,9 +8,10 @@
 %   Norm_Plot_TSR4.eps / Tang_Plot_TSR4.eps -> Figs. 10 / 11 (normal / tangential force, lambda = 4, beta = -10/0/+10)
 %   Normal_Pitch_Diff_LB_TSR4.eps -> Fig. 12 (lower-blade normal-force change with upper-blade pitch)
 %   Vertical_induction_TSR4.eps -> Fig. 13 (CACTUS U_z/U_inf at mid-span)
-%   Vertical_Ind_Contour_TSR4.png -> Fig. 14 (CACTUS U_z/U_inf over azimuth and span). NOTE: this file is written
-%   twice with the same name: first by the subplot layout, then by the tiled layout in the last section, which
-%   overwrites it - so the tiled layout is the version left on disk when the whole script is run.
+%   Vertical_Ind_Contour_TSR4.png -> Fig. 14 (CACTUS U_z/U_inf over azimuth and span). The published Fig. 14 is the
+%   version in the final publication/production folder (author-confirmed). NOTE: this file is written twice with the
+%   same name: first by the subplot layout, then by the tiled layout in the last section, which overwrites it - so the
+%   tiled layout is the version left on disk when the whole script is run.
 % This script does NOT load or define anything: run the first two sections of plotting_benchmark.m first
 % (constants, colours, F_non_dim, F_non_dim_CENER, pitch, tsr and the loaded structs ac, dms, qblade, cactus,
 % cener_snappy, pflow). Requires brewermap.m (MATLAB File Exchange) and an existing figures_publication/ folder.
@@ -49,7 +50,7 @@ nexttile(tcl);
 
     % Blade-resolved CFD exist only for lambda = 5, beta = 0 (tile i = 3): URANS (CENER, snappyHexMesh mesh) C_P is the
     % mean of the C_P time series delivered by CENER (cp.dat, normalisation as provided); PowerFLOW C_P is computed in
-    % ReadPFLOWFile.m from the blade moments with U_inf = 12.5 m/s and A_R = 12 870 m^2.
+    % ReadPFLOWFile.m from the blade moments with U_inf = 12.5 m/s and A_R = 12 870 m^2 (NOTE: as stored it lacks the factor Omega, see there).
     if i == 3
         plot(0, mean(cener_snappy.cp.data(:,2)),'v','linewidth',1,'displayname','URANS','color','k');
         plot(0, pflow.cp,'^','linewidth',1,'displayname','PFLOW','color','k');
@@ -412,7 +413,8 @@ saveas(NormDiffFig, sprintf('figures_publication/Normal_Pitch_Diff_LB_TSR%g.eps'
 %% Vertical induction - integrated - final plots for publication
 % WES 2024 Fig. 13: CACTUS vertical induced velocity U_z/U_inf (Induction_W, normalised by U_inf in CACTUS)
 % vs azimuth at the mid-span element of the upper blade (row 27) and lower blade (row 9), lambda = 4,
-% beta = -10/0/+10 deg. Rows presumably run lower tip (1) -> root (18), root (19) -> upper tip (36).
+% beta = -10/0/+10 deg. Row order implied by ReadCACTUSFile.m: lower tip (1) -> root (18), root (19) -> upper tip (36);
+% the author recalls the CACTUS order as top to bottom (upper blade first) - check XRot.geom.
 i = 2;
 % for i=1:3
     %Plot to show the vertical induction vs azimuth

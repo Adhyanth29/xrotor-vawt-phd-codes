@@ -7,7 +7,7 @@
 %   NOTE: UPrime2Mean only contains the RESOLVED (time-varying URANS) fluctuations. The modelled k-epsilon part
 %   of the Reynolds stress, -nu_T (du_i/dx_j + du_j/dx_i) + (2/3) k delta_ij, is not added here, so this is the
 %   resolved share of the turbulent MKE flux only. The component order of UPrime2Mean (XY, XZ) relies on the
-%   column assignment in ReadALM_H_farm_ABL.m.
+%   column assignment in ReadALM_H_farm_ABL.m (correct as read, author-confirmed).
 % geom_struct = calculate_flux_Reynolds_stresses_farm(geom_struct, xq, yq, U, AR, D, max, min, type)
 %   geom_struct : [2 x 3] struct array (row = surface: lateral 1 = S1, 2 = S3; vertical 1 = S2, 2 = S4;
 %                 column = pitch -10/0/+10 deg). Uses .uq [m/s], .uqPrime2MeanXY, .uqPrime2MeanXZ [m^2/s^2].
@@ -16,7 +16,8 @@
 % Output: adds .re_flux [1 x n_x] normalised line-integrated turbulent flux as a function of X [-].
 % Called by plot_ALM_windfarm_ABL.m.
 % NOTE: same masking caveat as calculate_flux_kinetic_energy_farm.m (coordinates zeroed instead of removed,
-% yq overwritten inside the loop); see the consequences listed there.
+% yq overwritten inside the loop); see the consequences listed there. The published JRSE 2026 Fig. 8 was produced
+% with this function as stored (author-confirmed), so the caveat applies to it.
 %%Function to evaluate the flux of Reynolds stresses
 
 function [geom_struct] = calculate_flux_Reynolds_stresses_farm(geom_struct, xq, yq, U, AR, D, max, min, type)

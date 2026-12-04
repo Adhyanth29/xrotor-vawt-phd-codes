@@ -1,6 +1,5 @@
 # vawt_engine.py - quasi-3D wrapper of the 2D actuator cylinder (AC) for a VAWT of arbitrary blade shape (X-Rotor).
-# Not linked to a publication by direct evidence: possibly related to the WES 2024 2DAC results, not confirmed (see the
-# header of actuator_cylinder_x.py for the file-name evidence pointing to 'Carlos AC Code/Calculations').
+# Not used for the published WES 2024 results (those used the ferreira-ac code, i.e. '../Carlos AC Code/Calculations'; confirmed by the author).
 #
 # The rotor is cut into horizontal slices (one per blade element); each slice is solved as an aerodynamically
 # independent 2D AC (actuator_cylinder_x.actuator_cylinder) with its local radius, local tip-speed ratio, local
@@ -105,12 +104,13 @@ def define_geometry_blade_description(blade_description, refinement=3):
 
 # PrandtlTipRootCorrection(r_R, rootradius_R, tipradius_R, TSR, NBlades, axial_induction)
 # (adapted from a HAWT BEM code). Returns (F_root*F_tip, F_tip, F_root), all with the shape of r_R.
-# Formula as implemented (note the square root of the usual Prandtl factor):
+# Formula as implemented (the author's formulation, considered correct as implemented - confirmed by the author; it differs
+# from the textbook Prandtl factor by the square root, the fixed a = 0.3 and the loss acting at one end only):
 #   F_tip  = [ (2/pi) arccos( exp( -B/2 (r_tip - r)/r sqrt(1 + (TSR r)^2/(1 - a)^2) ) ) ]^0.5
 #   F_root = [ (2/pi) arccos( exp(  B/2 (r_root - r)/r sqrt(1 + (TSR r)^2/(1 - a)^2) ) ) ]^0.5
 # NaN values (outside the valid range) are set to 0.
 # In model() it is called with r_R = normalised blade-length coordinate s (0..1), r_root = 0, r_tip = 1, the LOCAL
-# tip-speed ratio of the slice and a fixed a = 0.3. NOTE: with r_root = 0, (r_root - r)/r = -1 for every s, so
+# tip-speed ratio of the slice and a fixed a = 0.3. With r_root = 0, (r_root - r)/r = -1 for every s, so
 # F_root = [ (2/pi) arccos( exp( -B/2 sqrt(1 + (TSR_local s)^2/(1 - a)^2) ) ) ]^0.5 does not vanish at s = 0: it tends to
 # [ (2/pi) arccos(exp(-B/2)) ]^0.5 (= 0.87 for B = 2) for s -> 0 and to 1 for large TSR_local*s. Hence only the s = 1
 # end of the blade table gets a factor going to 0 (F_tip); the s = 0 end and the blade root (junction of lower and

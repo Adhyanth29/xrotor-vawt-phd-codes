@@ -9,9 +9,9 @@
 %   4) figures/HAWTvsVAWT.eps: 3D H-VAWT with struts and tower (VAWT part of a HAWT vs VAWT illustration).
 % Inputs: colour.mat and tud.mat (structs of colour definitions used for colour.* and tud.*), NACA0021.csv
 % (aerofoil coordinates x/c, y/c), 'Unsteady polar.csv' and 'Steady polar.csv' (columns [alpha (deg), C_L]).
-% Depends on create_HVAWT_3D.m. NOTE (open question): the current create_HVAWT_3D.m overwrites its inputs with
+% Depends on create_HVAWT_3D.m. NOTE: the current create_HVAWT_3D.m overwrites its inputs with
 % test values (D = 150, chord = 5, span = 150, ...) and plots with 'colour' inside the function; the newer
-% create_HVAWT_3D_new.m (used by RunFlipBookFooter.m) does not. Check which version produced the thesis figures.
+% create_HVAWT_3D_new.m (used by RunFlipBookFooter.m) does not. Either version is fine for the thesis figures (author-confirmed).
 % All dimensions are non-dimensional drawing units (R = 1).
 %% Script to make figures for thesis
 
