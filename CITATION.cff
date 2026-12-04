@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the relevant publication listed in the README."
+title: "xrotor-vawt-phd-codes: research codes for X-Rotor and H-Rotor VAWT aerodynamics and wakes"
+authors:
+  - family-names: "Giri Ajay"
+    given-names: "Adhyanth"
+    affiliation: "Delft University of Technology"
+license: MIT
+repository-code: "https://github.com/Adhyanth29/xrotor-vawt-phd-codes"
+date-released: 2026-12-04
